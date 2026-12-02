@@ -97,9 +97,8 @@ export async function POST(req: NextRequest) {
         return NextResponse.json(
           {
             ok: false,
-            error: `${file.name} dosya boyutu çok yüksek (Maksimum ${
-              isVideo ? '35 MB' : '10 MB'
-            }).`,
+            error: `${file.name} dosya boyutu çok yüksek (Maksimum ${isVideo ? '35 MB' : '10 MB'
+              }).`,
           },
           { status: 400 }
         );

@@ -6,9 +6,9 @@ import { CartDrawer } from '@/components/CartDrawer';
 import { Footer } from '@/components/Footer';
 
 export const metadata: Metadata = {
-  title: 'VESPER BODY — Luxury Lingerie & Boudoir | %100 Gizli Paketleme',
+  title: 'VESPER BODY — Lüks Kadın İç Giyim & Ev Giyim | %100 Gizli Paketleme',
   description:
-    'Fransız danteli, İtalyan tülü ve saf saten dokularıyla tasarlanan lüks iç giyim, jartiyer, korse ve fantezi boudoir koleksiyonu. Üyeliksiz hızlı alışveriş ve %100 gizli kargo.',
+    'Fransız danteli, İtalyan tülü ve saf saten dokularıyla tasarlanan lüks kadın iç giyim, korse, büstiyer, gecelik ve özel tasarım koleksiyonları. 256-Bit SSL güvenli alışveriş ve %100 gizli kargo.',
 };
 
 export default function RootLayout({

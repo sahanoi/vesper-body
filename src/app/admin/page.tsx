@@ -757,15 +757,15 @@ export default function AdminDashboardPage() {
 
             <div>
               <label className="block font-semibold mb-1">
-                Naughty Touch / Cesaret Seviyesi
+                Koleksiyon Stili
               </label>
               <LuxurySelect
                 value={spiceLevel}
                 onChange={(val) => setSpiceLevel(val as SpiceLevel)}
                 options={[
                   { value: 'romantic', label: '🌸 Romantik & Zarif' },
-                  { value: 'seductive', label: '🔥 Çekici & İddialı' },
-                  { value: 'daring', label: '🖤 Cesur / After Dark (Naughty)' },
+                  { value: 'seductive', label: '✨ Çekici & İddialı' },
+                  { value: 'daring', label: '🖤 Gece Koleksiyonu (Özel Seri)' },
                 ]}
               />
             </div>
@@ -1221,7 +1221,7 @@ export default function AdminDashboardPage() {
 
               <div>
                 <label className="block font-semibold mb-1">
-                  Cesaret Seviyesi (Naughty Touch)
+                  Koleksiyon Stili
                 </label>
                 <LuxurySelect
                   value={editingProduct.spiceLevel}
@@ -1233,10 +1233,10 @@ export default function AdminDashboardPage() {
                   }
                   options={[
                     { value: 'romantic', label: '🌸 Romantik & Zarif' },
-                    { value: 'seductive', label: '🔥 Çekici & İddialı' },
+                    { value: 'seductive', label: '✨ Çekici & İddialı' },
                     {
                       value: 'daring',
-                      label: '🖤 Cesur / After Dark (Naughty)',
+                      label: '🖤 Gece Koleksiyonu (Özel Seri)',
                     },
                   ]}
                 />

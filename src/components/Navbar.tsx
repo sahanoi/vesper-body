@@ -133,7 +133,7 @@ export function Navbar() {
                   VESPER BODY
                 </span>
                 <span className="text-[10px] tracking-[0.28em] uppercase text-[var(--text-secondary)] -mt-1">
-                  Lingerie & Boudoir
+                  Kadın İç Giyim
                 </span>
               </div>
             </Link>
@@ -152,9 +152,9 @@ export function Navbar() {
                   className="hover:text-[var(--accent-primary)] transition-colors text-[var(--text-secondary)] hover:text-[var(--text-primary)] flex items-center gap-1"
                 >
                   <span>{cat.name}</span>
-                  {cat.badge === 'After Dark' && (
+                  {cat.badge === 'Gece Koleksiyonu' && (
                     <span className="text-[10px] px-1.5 py-0.5 rounded bg-[var(--accent-primary)]/15 text-[var(--accent-primary)] font-semibold">
-                      🔥
+                      ✦
                     </span>
                   )}
                 </Link>
@@ -176,7 +176,7 @@ export function Navbar() {
               title={
                 isAfterDark
                   ? 'Gündüz Moduna Geç'
-                  : 'Gece (After Dark) Moduna Geç'
+                  : 'Gece Moduna Geç'
               }
               aria-label="Tema Değiştir"
             >
@@ -297,7 +297,7 @@ export function Navbar() {
                     Tüm Koleksiyonu Gör
                   </span>
                   <span className="text-xs text-[var(--text-secondary)]">
-                    17 Özel Tasarım Boudoir & İç Giyim Parçası
+                    17 Özel Tasarım Kadın İç Giyim Parçası
                   </span>
                 </div>
                 <ArrowRight className="w-5 h-5 text-[var(--accent-primary)] group-hover:translate-x-1 transition-transform" />

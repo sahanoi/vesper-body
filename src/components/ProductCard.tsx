@@ -8,8 +8,8 @@ import { useStore } from '@/context/StoreContext';
 
 const SPICE_BADGES = {
   romantic: { label: '🌸 Romantik', color: 'bg-rose-500/15 text-rose-400 border-rose-500/30' },
-  seductive: { label: '🔥 Çekici', color: 'bg-amber-500/15 text-amber-400 border-amber-500/30' },
-  daring: { label: '🖤 Cesur / Naughty', color: 'bg-[#b81d43]/20 text-[#ff6b8b] border-[#b81d43]/40' },
+  seductive: { label: '✨ Zarif & İddialı', color: 'bg-amber-500/15 text-amber-400 border-amber-500/30' },
+  daring: { label: '🖤 Gece Koleksiyonu', color: 'bg-[#b81d43]/20 text-[#ff6b8b] border-[#b81d43]/40' },
 };
 
 export function ProductCard({ product }: { product: Product }) {
@@ -120,7 +120,7 @@ export function ProductCard({ product }: { product: Product }) {
             <span>{product.categoryName}</span>
             {product.isAfterDarkExclusive && (
               <span className="text-[var(--accent-primary)] font-semibold">
-                ✦ After Dark
+                ✦ Gece Koleksiyonu
               </span>
             )}
           </div>

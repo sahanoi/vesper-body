@@ -17,8 +17,8 @@ export const CATEGORIES: CategoryItem[] = [
   {
     slug: 'jartiyer-setleri',
     name: 'Jartiyer Takımları',
-    shortDesc: 'Üç ve dört parçalı cesur boudoir setler',
-    badge: 'After Dark',
+    shortDesc: 'Üç ve dört parçalı özel tasarım setler',
+    badge: 'Gece Koleksiyonu',
   },
   {
     slug: 'bustiyer-korse',
@@ -28,19 +28,19 @@ export const CATEGORIES: CategoryItem[] = [
   },
   {
     slug: 'babydoll-gecelik',
-    name: 'Babydoll & Sabahlık',
-    shortDesc: 'Akışkan ipek saten, tüy detaylar ve transparan elbiseler',
+    name: 'Gecelik & Sabahlık',
+    shortDesc: 'Akışkan ipek saten, tüy detaylar ve ince tül gecelikler',
   },
   {
     slug: 'sutyen-takimlari',
-    name: 'Sütyen & Fantezi Setler',
-    shortDesc: 'Balkonet kalıplar ve mikro fırfırlı boudoir takımları',
+    name: 'Sütyen & Özel Tasarım Setler',
+    shortDesc: 'Balkonet kalıplar ve mikro fırfırlı özel tasarım takımlar',
   },
   {
     slug: 'vucut-coraplari',
     name: 'Aksesuar & Eldiven',
     shortDesc: 'Saten opera eldivenleri, jartiyer çorapları ve tamamlayıcılar',
-    badge: 'Naughty',
+    badge: 'Özel Seri',
   },
 ];
 
@@ -60,7 +60,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     isNewArrival: true,
     isAfterDarkExclusive: false,
     description:
-      'Gelin koleksiyonumuzun ve romantik boudoir çekimlerinin başyapıtı Aura Bride; kupon Fransız danteli, balenli dikleştirici kupları ve kalça hattındaki çift kat fırfırlı tül volanlarıyla heykelsi bir zarafet sunar. Beyaz jartiyer çorapları ile mükemmel uyum sağlar.',
+      'Gelin koleksiyonumuzun ve romantik özel tasarım çekimlerinin başyapıtı Aura Bride; kupon Fransız danteli, balenli dikleştirici kupları ve kalça hattındaki çift kat fırfırlı tül volanlarıyla heykelsi bir zarafet sunar. Beyaz jartiyer çorapları ile mükemmel uyum sağlar.',
     fabricDetails: [
       '%82 İtalyan İpek Dokulu Saten, %18 Fransız Danteli',
       'Doğal dikleştirici balenli göğüs kupları',
@@ -118,7 +118,7 @@ export const INITIAL_PRODUCTS: Product[] = [
   {
     id: 'prod-nocturne-lace',
     slug: 'nocturne-transparan-cicekli-dantel-babydoll',
-    name: 'Nocturne Transparan Çiçekli Dantel Babydoll Elbise',
+    name: 'Nocturne İnce Tül Çiçekli Dantel Babydoll Elbise',
     subtitle: 'İtalyan Tülü Üzerine Nakışlı Çiçek Motifleri & Askılı Mini Silüet',
     category: 'babydoll-gecelik',
     categoryName: 'Babydoll & Sabahlık',
@@ -130,7 +130,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     isNewArrival: true,
     isAfterDarkExclusive: true,
     description:
-      'Ultra ince transparan mikro-tül zemin üzerine işlenen el yapımı çiçek kabartmalarıyla Nocturne Babydoll; vücudu sararak gizemli ve baştan çıkarıcı bir hava katar. Hareket halindeki ışık kırılmalarıyla büyüleyici bir duruş sergiler.',
+      'Ultra ince ince tül mikro-tül zemin üzerine işlenen el yapımı çiçek kabartmalarıyla Nocturne Babydoll; vücudu sararak gizemli ve zarif ve iddialı bir hava katar. Hareket halindeki ışık kırılmalarıyla büyüleyici bir duruş sergiler.',
     fabricDetails: [
       '%85 Mikro-Tül, %15 İpeksi Polyamid',
       'Yırtılmaya karşı güçlendirilmiş esnek dantel örgüsü',
@@ -143,8 +143,8 @@ export const INITIAL_PRODUCTS: Product[] = [
         id: 'noc-1',
         type: 'image',
         url: '/images/products/nocturne-lace-babydoll/nocturne-lace-babydoll-1.jpg',
-        alt: 'Nocturne Babydoll Kanepe Pozu',
-        caption: 'Çiçekli transparan doku önizlemesi',
+        alt: 'Nocturne Babydoll Stüdyo Çekimi',
+        caption: 'Çiçekli ince tül doku önizlemesi',
       },
       {
         id: 'noc-vid-1',
@@ -165,8 +165,8 @@ export const INITIAL_PRODUCTS: Product[] = [
         id: 'noc-3',
         type: 'image',
         url: '/images/products/nocturne-lace-babydoll/nocturne-lace-babydoll-3.jpg',
-        alt: 'Nocturne Yatak Üstü Arka Silüet',
-        caption: 'Transparan etek ucu fistosu',
+        alt: 'Nocturne Stüdyo Arka Silüet',
+        caption: 'İnce Tül etek ucu fistosu',
       },
       {
         id: 'noc-4',
@@ -197,7 +197,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     id: 'prod-siren-opera',
     slug: 'siren-opera-eldivenli-dantel-jartiyer-seti',
     name: 'Siren Opera Eldivenli Dantel Balkonet & Jartiyer Etek Seti',
-    subtitle: 'Balenli Dantel Büstiyer, Transparan Jartiyer Etek ve Saten Opera Eldiveni (3 Parça)',
+    subtitle: 'Balenli Dantel Büstiyer, İnce Tül Jartiyer Etek ve Saten Opera Eldiveni (3 Parça)',
     category: 'jartiyer-setleri',
     categoryName: 'Jartiyer Takımları',
     price: 2150,
@@ -208,7 +208,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     isNewArrival: true,
     isAfterDarkExclusive: true,
     description:
-      'Gecenin en iddialı görünümlerinden biri için kurgulanan Siren Set; balenli dantel balkonet sütyen, kalçayı saran transparan jartiyer askılı mini etek ve dirsek üstü saten opera eldivenleriyle birlikte 3 parça tam takım olarak sunulur.',
+      'Gecenin en iddialı görünümlerinden biri için kurgulanan Siren Set; balenli dantel balkonet sütyen, kalçayı saran ince tül jartiyer askılı mini etek ve dirsek üstü saten opera eldivenleriyle birlikte 3 parça tam takım olarak sunulur.',
     fabricDetails: [
       '%80 Fransız Danteli, %20 Esnek Likralı Tül',
       'Parlak esnek saten dirsek üstü opera eldivenleri dahil',
@@ -243,7 +243,7 @@ export const INITIAL_PRODUCTS: Product[] = [
         type: 'image',
         url: '/images/products/siren-opera-garter-set/siren-opera-garter-set-4.jpg',
         alt: 'Siren Set Arka Görünüm',
-        caption: 'Transparan file etek ve string detay',
+        caption: 'İnce Tül file etek ve string detay',
       },
     ],
     variants: [
@@ -283,7 +283,7 @@ export const INITIAL_PRODUCTS: Product[] = [
         id: 'eto-1',
         type: 'image',
         url: '/images/products/etoile-satin-slip-dress/etoile-satin-slip-dress-1.jpg',
-        alt: 'Étoile Saten Gecelik Yatak Üstü Duruş',
+        alt: 'Étoile Saten Gecelik Stüdyo Duruş',
         caption: 'Akışkan saten dokusu ve yan yırtmaç',
       },
       {
@@ -313,10 +313,10 @@ export const INITIAL_PRODUCTS: Product[] = [
   {
     id: 'prod-amour-ruffle',
     slug: 'amour-firfirli-balenli-fantezi-boudoir-takimi',
-    name: 'Amour Fırfırlı Balenli Fantezi Boudoir Takımı',
+    name: 'Amour Fırfırlı Balenli Özel Tasarım Dantel Takım',
     subtitle: 'Fiyonklu Balenli Göğüs Tasarımı, Gerdanlık Choker ve Mikro Fırfırlı Etek Seti',
     category: 'sutyen-takimlari',
-    categoryName: 'Sütyen & Fantezi Setler',
+    categoryName: 'Sütyen & Özel Tasarım Setler',
     price: 1490,
     compareAtPrice: 1850,
     currency: 'TRY',
@@ -325,7 +325,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     isNewArrival: false,
     isAfterDarkExclusive: true,
     description:
-      'Oyunbaz ve cesur bir dokunuş arayanlar için hazırlanan Amour Set; merkezde bağlanan saten fiyonk detayı, balenli yarım kupları, pırlanta parlaklığında kristal choker kolyesi ve hareketli mikro fırfırlı eteğiyle eksiksiz bir fantezi setidir.',
+      'Zarif ve iddialı bir dokunuş arayanlar için hazırlanan Amour Set; merkezde bağlanan saten fiyonk detayı, balenli yarım kupları, pırlanta parlaklığında kristal choker kolyesi ve hareketli mikro fırfırlı eteğiyle eksiksiz bir özel tasarım takımdır.',
     fabricDetails: [
       '%88 Şifon Tül, %12 Elastan',
       'Kristal taş işlemeli ayarlanabilir choker gerdanlık dahil',
@@ -338,7 +338,7 @@ export const INITIAL_PRODUCTS: Product[] = [
         id: 'amr-1',
         type: 'image',
         url: '/images/products/amour-ruffle-balconette-set/amour-ruffle-balconette-set-1.jpg',
-        alt: 'Amour Boudoir Takımı Kanepe Pozu',
+        alt: 'Amour Özel Tasarım Takımı Stüdyo Çekimi',
         caption: 'Fiyonk detaylı yarım kup ve choker kolye',
       },
       {
@@ -361,7 +361,7 @@ export const INITIAL_PRODUCTS: Product[] = [
   {
     id: 'prod-marquise-robe',
     slug: 'marquise-tuy-detayli-ipek-saten-boudoir-sabahlik',
-    name: 'Marquise Tüy Detaylı İpek Saten Boudoir Sabahlık',
+    name: 'Marquise Tüy Detaylı İpek Saten Lüks Saten Sabahlık',
     subtitle: 'Kol Manşetleri ve Etek Ucu Yoğun Doğal Tüy İşlemeli Kuşaklı Saten Kimono',
     category: 'babydoll-gecelik',
     categoryName: 'Babydoll & Sabahlık',
@@ -373,7 +373,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     isNewArrival: true,
     isAfterDarkExclusive: false,
     description:
-      'Lüksün ve zarafetin en yüksek ifadesi olan Marquise Sabahlık; İtalyan mat saten kumaşının ağırlığı ve el işçiliğiyle manşetlere ve etek ucuna kondurulan kabarık devekuşu tüyleriyle unutulmaz bir boudoir stilini garantiler.',
+      'Lüksün ve zarafetin en yüksek ifadesi olan Marquise Sabahlık; İtalyan mat saten kumaşının ağırlığı ve el işçiliğiyle manşetlere ve etek ucuna kondurulan kabarık devekuşu tüyleriyle unutulmaz bir ev giyim stilini garantiler.',
     fabricDetails: [
       '%100 Ağır Gramajlı İtalyan Mat Sateni',
       'Dökülmeyen yoğun doğal devekuşu tüy bordürü',
@@ -465,7 +465,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     id: 'prod-noir-lace',
     slug: 'noir-kirpik-dantelli-balenli-siyah-bodysuit',
     name: 'Noir Kirpik Dantelli Balenli Siyah Bodysuit',
-    subtitle: 'Transparan Çiçekli Fransız Danteli, Balenli Kalıp ve Bacak Oyuntulu Kesim',
+    subtitle: 'İnce Tül Çiçekli Fransız Danteli, Balenli Kalıp ve Bacak Oyuntulu Kesim',
     category: 'bodysuit-tulum',
     categoryName: 'Bodysuit & Tulum',
     price: 1690,
@@ -476,7 +476,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     isNewArrival: false,
     isAfterDarkExclusive: true,
     description:
-      'Zamansız siyahın baştan çıkarıcı gücü. İtalyan tülü ve kirpik uçlu Fransız dantelinin kusursuz dengesiyle tasarlanan Noir Bodysuit, göğsü destekleyen balenleri ve transparan gövde panelleriyle After Dark koleksiyonunun en çok aranan parçalarındandır.',
+      'Zamansız siyahın zarif ve iddialı gücü. İtalyan tülü ve kirpik uçlu Fransız dantelinin kusursuz dengesiyle tasarlanan Noir Bodysuit, göğsü destekleyen balenleri ve ince tül gövde panelleriyle Gece Koleksiyonu koleksiyonunun en çok aranan parçalarındandır.',
     fabricDetails: [
       '%80 İtalyan Tülü, %20 Fransız Danteli',
       'Balenli dikleştirici kuplar',
@@ -490,7 +490,7 @@ export const INITIAL_PRODUCTS: Product[] = [
         type: 'image',
         url: '/images/products/noir-lace-balconette-bodysuit/noir-lace-balconette-bodysuit-1.jpg',
         alt: 'Noir Siyah Bodysuit Ayakta Duruş',
-        caption: 'Transparan çiçekli dantel gövde',
+        caption: 'İnce Tül çiçekli dantel gövde',
       },
       {
         id: 'noi-2',
@@ -526,7 +526,7 @@ export const INITIAL_PRODUCTS: Product[] = [
   {
     id: 'prod-bella-vita',
     slug: 'bella-vita-uzun-transparan-dantel-gece-elbisesi',
-    name: 'Bella Vita Uzun Transparan Dantel Gece Elbisesi',
+    name: 'Bella Vita Uzun İnce Tül Dantel Gece Elbisesi',
     subtitle: 'Boydan Boya Çiçekli İtalyan Danteli, Yırtmaçlı ve Balen Destekli Maxi Elbise',
     category: 'babydoll-gecelik',
     categoryName: 'Babydoll & Sabahlık',
@@ -538,7 +538,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     isNewArrival: true,
     isAfterDarkExclusive: false,
     description:
-      'Özel geceler ve kutlamalar için dramatik bir zarafet. Ayak bileklerine kadar uzanan transparan çiçek danteli, derin bacak yırtmacı ve balenli büstiyer kalıbıyla Bella Vita Maxi Elbise, siyah opera eldivenleriyle tamamlandığında unutulmaz bir aura yaratır.',
+      'Özel geceler ve kutlamalar için dramatik bir zarafet. Ayak bileklerine kadar uzanan ince tül çiçek danteli, derin bacak yırtmacı ve balenli büstiyer kalıbıyla Bella Vita Maxi Elbise, siyah opera eldivenleriyle tamamlandığında unutulmaz bir aura yaratır.',
     fabricDetails: [
       '%85 İtalyan Çiçekli Dantel, %15 Elastan',
       'Derin bacak yırtmaçlı maxi boy silüet',
@@ -552,7 +552,7 @@ export const INITIAL_PRODUCTS: Product[] = [
         type: 'image',
         url: '/images/products/bella-vita-lace-maxi-dress/bella-vita-lace-maxi-dress-1.jpg',
         alt: 'Bella Vita Maxi Elbise Şezlong Pozu',
-        caption: 'Maxi boy transparan dantel akışı',
+        caption: 'Maxi boy ince tül dantel akışı',
       },
       {
         id: 'bel-2',
@@ -600,7 +600,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     isNewArrival: false,
     isAfterDarkExclusive: true,
     description:
-      'Geleneksel Fransız korsaj sanatından ilham alan Madame X; bel oyuntusunu toparlayan mat saten yan panelleri, transparan dantel ön paneli ve basen hattındaki mikro dantel volanlarıyla mükemmel kum saati proporsiyonu sunar.',
+      'Geleneksel Fransız korsaj sanatından ilham alan Madame X; bel oyuntusunu toparlayan mat saten yan panelleri, ince tül dantel ön paneli ve basen hattındaki mikro dantel volanlarıyla mükemmel kum saati proporsiyonu sunar.',
     fabricDetails: [
       '%65 Mat Saten, %25 Fransız Danteli, %10 Spiral Balen',
       'Bel oyuntusunu toparlayıcı 6 balenli iç karkas',
@@ -655,7 +655,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     isNewArrival: false,
     isAfterDarkExclusive: false,
     description:
-      'Tutkunun en iddialı rengiyle hazırlanan Passion Set; transparan kırmızı dantel kupları, ayarlanabilir saten jartiyer askıları ve bel fiyonkuyla hem romantik yıl dönümleri hem de özel boudoir anları için vazgeçilmezdir.',
+      'Tutkunun en iddialı rengiyle hazırlanan Passion Set; ince tül kırmızı dantel kupları, ayarlanabilir saten jartiyer askıları ve bel fiyonkuyla hem romantik yıl dönümleri hem de özel anlar için vazgeçilmezdir.',
     fabricDetails: [
       '%84 Fransız Danteli, %16 Likra',
       'Balenli doğal dikleştirici balkonet kalıp',
@@ -668,14 +668,14 @@ export const INITIAL_PRODUCTS: Product[] = [
         id: 'pas-1',
         type: 'image',
         url: '/images/products/passion-ruby-garter-set/passion-ruby-garter-set-1.jpg',
-        alt: 'Passion Kırmızı Jartiyer Seti Yatak Pozu',
+        alt: 'Passion Kırmızı Jartiyer Seti Stüdyo Çekimi',
         caption: 'Alev kırmızısı kirpik dantel kuplar',
       },
       {
         id: 'pas-2',
         type: 'image',
         url: '/images/products/passion-ruby-garter-set/passion-ruby-garter-set-2.jpg',
-        alt: 'Passion Set Yatak Üstü Duruş',
+        alt: 'Passion Set Stüdyo Duruş',
         caption: 'Balkonet sütyen ve fiyonklu jartiyer',
       },
       {
@@ -767,10 +767,10 @@ export const INITIAL_PRODUCTS: Product[] = [
   {
     id: 'prod-innocence-white',
     slug: 'innocence-beyaz-firfirli-etekli-boudoir-seti',
-    name: 'Innocence Beyaz Fırfırlı Etekli Boudoir Seti',
+    name: 'Innocence Beyaz Fırfırlı Etekli Özel Tasarım Seti',
     subtitle: 'Büyük Saten Fiyonklu Balenli Göğüs Dekoltesi, Mini Fırfırlı Etek ve Choker Seti',
     category: 'sutyen-takimlari',
-    categoryName: 'Sütyen & Fantezi Setler',
+    categoryName: 'Sütyen & Özel Tasarım Setler',
     price: 1550,
     compareAtPrice: 1890,
     currency: 'TRY',
@@ -779,7 +779,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     isNewArrival: true,
     isAfterDarkExclusive: false,
     description:
-      'Masumiyet ve fantezi estetiğinin göz alıcı buluşması. Bembeyaz Fransız danteli, ön merkezde bağlanan dev ipek saten fiyonk, kristal taşlı beyaz choker tasma ve pileli mini dantel etekle tamamlanan özel gelin/boudoir seti.',
+      'Masumiyet ve zarif tasarım estetiğinin göz alıcı buluşması. Bembeyaz Fransız danteli, ön merkezde bağlanan dev ipek saten fiyonk, kristal taşlı beyaz choker tasma ve pileli mini dantel etekle tamamlanan özel gelin / ev giyim seti.',
     fabricDetails: [
       '%85 Kar Beyazı Fransız Danteli, %15 İpek Saten',
       'Taşlı beyaz saten gerdanlık tasma dahil',
@@ -792,7 +792,7 @@ export const INITIAL_PRODUCTS: Product[] = [
         id: 'inn-1',
         type: 'image',
         url: '/images/products/innocence-white-ruffle-boudoir-set/innocence-white-ruffle-boudoir-set-1.jpg',
-        alt: 'Innocence Beyaz Boudoir Seti Ön Yakın Plan',
+        alt: 'Innocence Beyaz Özel Tasarım Seti Ön Yakın Plan',
         caption: 'Büyük saten fiyonk ve taşlı gerdanlık',
       },
       {
@@ -834,7 +834,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     isNewArrival: true,
     isAfterDarkExclusive: false,
     description:
-      'Koleksiyonun en nadide renklerinden biri olan zümrüt yeşiliyle dokunan Emerald Bodysuit; ten rengiyle oluşturduğu asil kontrast, balenli kalıbı ve narin kirpik dantel paçalarıyla benzersiz bir boudoir lüksü vadeder.',
+      'Koleksiyonun en nadide renklerinden biri olan zümrüt yeşiliyle dokunan Emerald Bodysuit; ten rengiyle oluşturduğu asil kontrast, balenli kalıbı ve narin kirpik dantel paçalarıyla benzersiz bir iç giyim lüksü vadeder.',
     fabricDetails: [
       '%82 Zümrüt Yeşili Fransız Kirpik Danteli, %18 Elastan',
       'Balenli dikleştirici kalıp',
@@ -877,7 +877,7 @@ export const INITIAL_PRODUCTS: Product[] = [
   {
     id: 'prod-vesper-corset',
     slug: 'vesper-celik-balenli-transparan-korse-eldiven-takimi',
-    name: 'Vesper Çelik Balenli Transparan Korse & Eldiven Takımı',
+    name: 'Vesper Çelik Balenli İnce Tül Korse & Eldiven Takımı',
     subtitle: 'Ön Kopçalı Çelik Balenli Korse, Dantel Opera Eldiveni ve File Çorap Seti (İmza Koleksiyon)',
     category: 'bustiyer-korse',
     categoryName: 'Büstiyer & Korse',
@@ -889,7 +889,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     isNewArrival: true,
     isAfterDarkExclusive: true,
     description:
-      'Markamızın adını taşıyan imza tasarım Vesper Korse Seti; ön metal kopçalı çelik balenli transparan gövdesi, kirpik dantelli kupları, uyumlu dantel opera eldivenleri ve file jartiyer çoraplarıyla lüks boudoir zarafetinin doruk noktasıdır.',
+      'Markamızın adını taşıyan imza tasarım Vesper Korse Seti; ön metal kopçalı çelik balenli ince tül gövdesi, kirpik dantelli kupları, uyumlu dantel opera eldivenleri ve file jartiyer çoraplarıyla lüks kadın iç giyim zarafetinin doruk noktasıdır.',
     fabricDetails: [
       '%70 Fransız Danteli, %20 Spiral Çelik Balen, %10 Saten',
       'Ön metal kopçalı ve arka bağcıklı çift kademeli ayarlama',
@@ -932,7 +932,7 @@ export const INITIAL_PRODUCTS: Product[] = [
         type: 'image',
         url: '/images/products/vesper-corset-opera-gloves-set/vesper-corset-opera-gloves-set-4.jpg',
         alt: 'Vesper Korse Koltuk Uzanış',
-        caption: 'Transparan tül ve çelik balen uyumu',
+        caption: 'İnce Tül tül ve çelik balen uyumu',
       },
     ],
     variants: [
@@ -1014,7 +1014,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     isNewArrival: true,
     isAfterDarkExclusive: false,
     description:
-      'Koyu bordo tonunun asaletini şifonun hafifliğiyle harmanlayan Royale Set; dantel işlemeli bodysuit ve zarif şifon sabahlığıyla lüks boudoir zarafetini en sıcak tonlarda sunar.',
+      'Koyu bordo tonunun asaletini şifonun hafifliğiyle harmanlayan Royale Set; dantel işlemeli bodysuit ve zarif şifon sabahlığıyla lüks kadın iç giyim zarafetini en sıcak tonlarda sunar.',
     fabricDetails: [
       '%85 Fransız Danteli, %15 İpeksi Şifon',
       'Şifon bağlama kuşağı dahil',
@@ -1075,7 +1075,7 @@ export const INITIAL_ORDERS: Order[] = [
       {
         productId: 'prod-vesper-corset',
         slug: 'vesper-celik-balenli-transparan-korse-eldiven-takimi',
-        name: 'Vesper Çelik Balenli Transparan Korse & Eldiven Takımı',
+        name: 'Vesper Çelik Balenli İnce Tül Korse & Eldiven Takımı',
         price: 2650,
         size: 'S',
         quantity: 1,
@@ -1111,7 +1111,7 @@ export const INITIAL_ORDERS: Order[] = [
       {
         productId: 'prod-nocturne-lace',
         slug: 'nocturne-transparan-cicekli-dantel-babydoll',
-        name: 'Nocturne Transparan Çiçekli Dantel Babydoll Elbise',
+        name: 'Nocturne İnce Tül Çiçekli Dantel Babydoll Elbise',
         price: 1790,
         size: 'M',
         quantity: 1,

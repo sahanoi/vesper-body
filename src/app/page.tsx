@@ -65,8 +65,8 @@ function StorefrontContent() {
               <Sparkles className="w-3.5 h-3.5 text-[var(--accent-primary)]" />
               <span>
                 {isAfterDark
-                  ? 'After Dark Koleksiyonu • Cesur & Baştan Çıkarıcı'
-                  : '2026 Sonbahar / Kış Boudoir Koleksiyonu'}
+                  ? 'Gece Koleksiyonu • İddialı & Zarif'
+                  : '2026 Sonbahar / Kış Kadın İç Giyim Koleksiyonu'}
               </span>
             </div>
 
@@ -75,14 +75,14 @@ function StorefrontContent() {
                 <>
                   Geceye Ait Kusursuz Dokunuş:{' '}
                   <span className="italic text-[var(--accent-primary)]">
-                    After Dark
+                    Gece Koleksiyonu
                   </span>
                 </>
               ) : (
                 <>
                   Teninizle Bütünleşen Fransız Zarafeti ve{' '}
                   <span className="italic text-[var(--accent-primary)]">
-                    Cesur Çizgiler
+                    Özel Çizgiler
                   </span>
                 </>
               )}
@@ -137,7 +137,7 @@ function StorefrontContent() {
                   ⚡ Üyeliksiz Alışveriş
                 </span>
                 <span className="text-[var(--text-secondary)]">
-                  iyzico / PayTR ile 30 sn&apos;de ödeme
+                  PayTR 3D Secure ile 30 sn&apos;de ödeme
                 </span>
               </div>
             </div>
@@ -164,7 +164,7 @@ function StorefrontContent() {
                   Vesper Çelik Balenli Korse Seti
                 </h2>
                 <p className="text-xs text-white/80 mt-0.5">
-                  Ön kopçalı transparan korse ve dantel opera eldivenleri
+                  Ön kopçalı ince tül korse ve dantel opera eldivenleri
                 </p>
                 <div className="mt-4 flex items-center justify-between">
                   <span className="text-lg font-bold">2.650 TL</span>
@@ -193,17 +193,17 @@ function StorefrontContent() {
             </h2>
           </div>
 
-          {/* Naughty Touch: Spice Level Filter Pills */}
+          {/* Style Level Filter Pills */}
           <div className="flex flex-wrap items-center gap-2">
             <span className="text-xs text-[var(--text-secondary)] flex items-center gap-1 mr-1">
               <SlidersHorizontal className="w-3.5 h-3.5" />
-              Cesaret Derecesi:
+              Koleksiyon Stili:
             </span>
             {[
               { id: 'all', label: 'Tümü' },
               { id: 'romantic', label: '🌸 Romantik' },
-              { id: 'seductive', label: '🔥 Çekici' },
-              { id: 'daring', label: '🖤 Cesur / Naughty' },
+              { id: 'seductive', label: '✨ Çekici' },
+              { id: 'daring', label: '🖤 Gece Koleksiyonu' },
             ].map((sp) => (
               <button
                 key={sp.id}
@@ -324,10 +324,10 @@ function StorefrontContent() {
           <div className="p-6 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] space-y-3">
             <div className="flex items-center gap-2 text-[var(--accent-primary)] font-semibold text-sm">
               <Gift className="w-4 h-4" />
-              <span>Naughty Touch: &ldquo;Partnerine İpucu Bırak&rdquo; Özelliği</span>
+              <span>Özel Hediye Paylaşımı: &ldquo;Sevdiklerine İpucu Bırak&rdquo;</span>
             </div>
             <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
-              Beğendiğiniz ürünün sayfasında bedeninizi seçip <strong>&ldquo;Partnerine İpucu Bırak&rdquo;</strong> butonuna tıklayarak tek tıkla WhatsApp üzerinden seçtiğiniz bedenin linkini sürpriz bir mesajla paylaşabilirsiniz.
+              Beğendiğiniz ürünün sayfasında bedeninizi seçip <strong>&ldquo;İpucu Bırak&rdquo;</strong> butonuna tıklayarak tek tıkla WhatsApp üzerinden seçtiğiniz bedenin linkini sürpriz bir mesajla paylaşabilirsiniz.
             </p>
           </div>
         </div>

@@ -296,7 +296,23 @@ export default function CheckoutPage() {
                 className="mt-0.5 accent-[var(--accent-primary)]"
               />
               <span className="text-[11px] sm:text-xs text-[var(--text-secondary)]">
-                Ön Bilgilendirme Formu&apos;nu, Mesafeli Satış Sözleşmesi&apos;ni ve iç giyim hijyen bandı koruma şartlarını okudum, onaylıyorum. *
+                Ön Bilgilendirme Formu&apos;nu,{' '}
+                <Link
+                  href="/mesafeli-satis-sozlesmesi"
+                  target="_blank"
+                  className="underline text-[var(--text-primary)] hover:text-[var(--accent-primary)]"
+                >
+                  Mesafeli Satış Sözleşmesi
+                </Link>
+                &apos;ni ve{' '}
+                <Link
+                  href="/iptal-iade-kosullari"
+                  target="_blank"
+                  className="underline text-[var(--text-primary)] hover:text-[var(--accent-primary)]"
+                >
+                  İptal ve İade Koşulları
+                </Link>{' '}
+                kapsamındaki iç giyim hijyen bandı koruma şartlarını okudum, onaylıyorum. *
               </span>
             </label>
           </div>
