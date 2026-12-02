@@ -23,7 +23,7 @@ interface StoreContextType {
   deleteProduct: (id: string) => void;
   updateVariantStock: (
     productId: string,
-    size: 'XS' | 'S' | 'M' | 'L' | 'XL',
+    size: string,
     newStock: number
   ) => void;
   resetToInitialProducts: () => void;
@@ -36,13 +36,13 @@ interface StoreContextType {
   setGiftMysteryNote: (note: string) => void;
   addToCart: (
     product: Product,
-    size: 'XS' | 'S' | 'M' | 'L' | 'XL',
+    size: string,
     quantity?: number
   ) => { ok: boolean; message: string };
-  removeFromCart: (productId: string, size: 'XS' | 'S' | 'M' | 'L' | 'XL') => void;
+  removeFromCart: (productId: string, size: string) => void;
   updateCartQuantity: (
     productId: string,
-    size: 'XS' | 'S' | 'M' | 'L' | 'XL',
+    size: string,
     quantity: number
   ) => void;
   cartSubtotal: number;
@@ -81,7 +81,8 @@ interface StoreContextType {
   updateOrderStatus: (
     orderId: string,
     status: OrderStatus,
-    trackingCode?: string
+    trackingCode?: string,
+    carrier?: string
   ) => void;
   deleteOrder: (orderId: string) => void;
 }
@@ -257,7 +258,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
 
   const updateVariantStock = (
     productId: string,
-    size: 'XS' | 'S' | 'M' | 'L' | 'XL',
+    size: string,
     newStock: number
   ) => {
     const safeStock = Math.max(0, Math.floor(newStock));
@@ -280,7 +281,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
 
   const addToCart = (
     product: Product,
-    size: 'XS' | 'S' | 'M' | 'L' | 'XL',
+    size: string,
     quantity = 1
   ): { ok: boolean; message: string } => {
     const variant = product.variants.find((v) => v.size === size);
@@ -340,7 +341,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
 
   const removeFromCart = (
     productId: string,
-    size: 'XS' | 'S' | 'M' | 'L' | 'XL'
+    size: string
   ) => {
     setCart((prev) =>
       prev.filter((item) => !(item.productId === productId && item.size === size))
@@ -349,7 +350,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
 
   const updateCartQuantity = (
     productId: string,
-    size: 'XS' | 'S' | 'M' | 'L' | 'XL',
+    size: string,
     quantity: number
   ) => {
     if (quantity <= 0) {
@@ -645,7 +646,8 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   const updateOrderStatus = (
     orderId: string,
     status: OrderStatus,
-    trackingCode?: string
+    trackingCode?: string,
+    carrier?: string
   ) => {
     const existingOrder = orders.find((o) => o.id === orderId);
     if (!existingOrder) return;
@@ -704,6 +706,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
               status,
               trackingCode:
                 trackingCode !== undefined ? trackingCode : o.trackingCode,
+              carrier: carrier !== undefined ? carrier : o.carrier,
             }
           : o
       );

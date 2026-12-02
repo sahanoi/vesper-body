@@ -32,8 +32,34 @@ import {
   OrderStatus,
   Product,
   ProductMedia,
+  SizeVariant,
   SpiceLevel,
 } from '@/types/commerce';
+
+const SIZE_TEMPLATES: Record<string, { label: string; sizes: string[] }> = {
+  standard: { label: 'Standart (XS, S, M, L, XL)', sizes: ['XS', 'S', 'M', 'L', 'XL'] },
+  dual: { label: 'Çift Beden (S/M, L/XL)', sizes: ['S/M', 'L/XL'] },
+  onesize: { label: 'Tek Beden (Standart)', sizes: ['Standart'] },
+  bra: { label: 'Sütyen (75B, 80B, 85B, 90B)', sizes: ['75B', '80B', '85B', '90B'] },
+};
+
+const CARRIER_OPTIONS = [
+  'Yurtiçi Kargo',
+  'Aras Kargo',
+  'MNG Kargo',
+  'Sürat Kargo',
+  'PTT Kargo',
+];
+
+function buildInitialVariants(sizes: string[]): SizeVariant[] {
+  return sizes.map((sz) => ({
+    size: sz,
+    sku: '',
+    barcode: '',
+    color: '',
+    stock: 0,
+  }));
+}
 
 const ORDER_STATUS_LABELS: Record<
   OrderStatus,
@@ -92,8 +118,15 @@ export default function AdminDashboardPage() {
   const [editingProduct, setEditingProduct] = useState<Product | null>(null);
   const [editSavedBanner, setEditSavedBanner] = useState(false);
   const [uploadingFiles, setUploadingFiles] = useState(false);
+  const [uploadError, setUploadError] = useState<string | null>(null);
   const [customMediaUrl, setCustomMediaUrl] = useState('');
   const [customMediaType, setCustomMediaType] = useState<'image' | 'video'>('image');
+
+  // Shipping draft inputs per order
+  const [shippingDrafts, setShippingDrafts] = useState<
+    Record<string, { carrier: string; trackingCode: string }>
+  >({});
+  const [savedShippingOrderId, setSavedShippingOrderId] = useState<string | null>(null);
 
   // Add New Product Form State
   const [name, setName] = useState('');
@@ -101,40 +134,28 @@ export default function AdminDashboardPage() {
   const [productStatus, setProductStatus] = useState<'draft' | 'published'>('draft');
   const [category, setCategory] = useState<CategorySlug>('bodysuit-tulum');
   const [spiceLevel, setSpiceLevel] = useState<SpiceLevel>('seductive');
-  const [price, setPrice] = useState('1790');
-  const [compareAtPrice, setCompareAtPrice] = useState('2250');
+  const [price, setPrice] = useState('');
+  const [compareAtPrice, setCompareAtPrice] = useState('');
   const [freeShipping, setFreeShipping] = useState(false);
   const [shippingCostInput, setShippingCostInput] = useState('89');
   const [isAfterDarkExclusive, setIsAfterDarkExclusive] = useState(false);
-  const [description, setDescription] = useState(
-    'Fransız danteli ve yumuşak İtalyan tülü ile özel geceler için tasarlandı.'
-  );
+  const [description, setDescription] = useState('');
   const [fabricText, setFabricText] = useState(
     '%82 Fransız Danteli ve İtalyan Tülü, %18 Elastan\n%100 Saf Pamuklu İç Ağ Astarı\nKoruyucu Hijyen Bandı ve %100 Gizli Paketleme'
   );
   const [modelMeasurements, setModelMeasurements] = useState(
     'Model Boy: 176 cm | Göğüs: 85, Bel: 60, Kalça: 90 | Üzerindeki Beden: S'
   );
-  const [newProductMedia, setNewProductMedia] = useState<ProductMedia[]>([
-    {
-      id: 'default-1',
-      type: 'image',
-      url: '/images/products/aura-bride-bodysuit/aura-bride-bodysuit-1.jpg',
-      alt: 'Ürün Görseli 1',
-      caption: 'Ön Görünüm',
-    },
-  ]);
+  const [newProductMedia, setNewProductMedia] = useState<ProductMedia[]>([]);
   const [newMediaUrlInput, setNewMediaUrlInput] = useState('');
   const [newMediaTypeInput, setNewMediaTypeInput] = useState<'image' | 'video'>(
     'image'
   );
-  const [stockBySize, setStockBySize] = useState({
-    XS: 5,
-    S: 12,
-    M: 10,
-    L: 5,
-    XL: 2,
-  });
+  const [sizeTemplate, setSizeTemplate] = useState<string>('standard');
+  const [newVariants, setNewVariants] = useState<SizeVariant[]>(() =>
+    buildInitialVariants(SIZE_TEMPLATES.standard.sizes)
+  );
+  const [formError, setFormError] = useState<string | null>(null);
   const [productAddedSuccess, setProductAddedSuccess] = useState(false);
 
   // KPI Metrics
@@ -164,7 +185,11 @@ export default function AdminDashboardPage() {
       return (
         p.name.toLowerCase().includes(q) ||
         p.subtitle.toLowerCase().includes(q) ||
-        p.variants.some((v) => v.sku.toLowerCase().includes(q))
+        p.variants.some(
+          (v) =>
+            v.sku.toLowerCase().includes(q) ||
+            (v.barcode || '').toLowerCase().includes(q)
+        )
       );
     }
     return true;
@@ -178,6 +203,7 @@ export default function AdminDashboardPage() {
   ) => {
     if (!files || files.length === 0) return;
     setUploadingFiles(true);
+    setUploadError(null);
     try {
       const formData = new FormData();
       formData.append('slug', targetSlug || 'vesper-urun');
@@ -188,19 +214,47 @@ export default function AdminDashboardPage() {
         body: formData,
       });
       const data = await res.json();
-      if (data.ok && Array.isArray(data.media)) {
+      if (!res.ok || !data.ok) {
+        setUploadError(
+          data?.error || 'Dosya yükleme sırasında beklenmeyen bir hata oluştu.'
+        );
+        return;
+      }
+      if (Array.isArray(data.media)) {
         onUploaded(data.media);
       }
     } catch (err) {
       console.error('Dosya yükleme hatası:', err);
+      setUploadError('Sunucuya bağlanılamadı. Dosya boyutu veya ağ bağlantısını kontrol edin.');
     } finally {
       setUploadingFiles(false);
     }
   };
 
+  const handleSizeTemplateChange = (tplKey: string) => {
+    setSizeTemplate(tplKey);
+    const tpl = SIZE_TEMPLATES[tplKey] || SIZE_TEMPLATES.standard;
+    setNewVariants(buildInitialVariants(tpl.sizes));
+  };
+
   const handleCreateProduct = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!name.trim()) return;
+    setFormError(null);
+    if (!name.trim()) {
+      setFormError('Lütfen ürün adını girin.');
+      return;
+    }
+
+    const numericPrice = Number(price);
+    if (!numericPrice || numericPrice <= 0) {
+      setFormError('Lütfen geçerli bir satış fiyatı (TL) girin.');
+      return;
+    }
+
+    if (productStatus === 'published' && newProductMedia.length === 0) {
+      setFormError('Ürünü doğrudan yayına almak için en az 1 fotoğraf veya video ekleyin (veya önce Taslak olarak kaydedin).');
+      return;
+    }
 
     const slug = name
       .toLowerCase()
@@ -214,16 +268,16 @@ export default function AdminDashboardPage() {
       .replace(/^-+|-+$/g, '');
 
     const catObj = CATEGORIES.find((c) => c.slug === category);
-    const skuPrefix = `VSP-${slug.slice(0, 3).toUpperCase()}`;
+    const skuPrefix = `VSP-${(slug || 'URN').slice(0, 3).toUpperCase()}`;
 
     addProduct({
-      slug: `${slug}-${Date.now().toString().slice(-3)}`,
-      name,
-      subtitle: subtitle || 'Özel Tasarım Lüks İç Giyim Seti',
+      slug: `${slug || 'urun'}-${Date.now().toString().slice(-3)}`,
+      name: name.trim(),
+      subtitle: subtitle.trim() || 'Özel Tasarım Lüks İç Giyim',
       status: productStatus,
       category,
       categoryName: catObj?.name || 'Koleksiyon',
-      price: Number(price) || 1690,
+      price: numericPrice,
       compareAtPrice: compareAtPrice ? Number(compareAtPrice) : undefined,
       freeShipping,
       shippingCost: freeShipping ? 0 : Math.max(0, Number(shippingCostInput) || 0),
@@ -232,7 +286,7 @@ export default function AdminDashboardPage() {
       isFeatured: true,
       isNewArrival: true,
       isAfterDarkExclusive,
-      description,
+      description: description.trim() || `${name.trim()} özel tasarım ürün açıklaması.`,
       fabricDetails: fabricText
         .split('\n')
         .map((s) => s.trim())
@@ -246,19 +300,27 @@ export default function AdminDashboardPage() {
               {
                 id: `img-${Date.now()}`,
                 type: 'image',
-                url: '/images/products/aura-bride-bodysuit/aura-bride-bodysuit-1.jpg',
-                alt: name,
+                url: '/images/brand/vesper-body-logo.jpg',
+                alt: name.trim(),
               },
             ],
-      variants: (['XS', 'S', 'M', 'L', 'XL'] as const).map((sz) => ({
-        size: sz,
-        sku: `${skuPrefix}-${sz}`,
-        stock: stockBySize[sz],
+      variants: newVariants.map((v) => ({
+        size: v.size.trim() || 'Standart',
+        sku: v.sku.trim() || `${skuPrefix}-${v.size.trim().replace(/[^a-zA-Z0-9]/g, '')}`,
+        barcode: v.barcode?.trim() || undefined,
+        color: v.color?.trim() || undefined,
+        stock: Math.max(0, Number(v.stock) || 0),
       })),
     });
 
     setName('');
     setSubtitle('');
+    setPrice('');
+    setCompareAtPrice('');
+    setDescription('');
+    setNewProductMedia([]);
+    setSizeTemplate('standard');
+    setNewVariants(buildInitialVariants(SIZE_TEMPLATES.standard.sizes));
     setProductAddedSuccess(true);
     setTimeout(() => {
       setProductAddedSuccess(false);
@@ -274,6 +336,16 @@ export default function AdminDashboardPage() {
     const finalized: Product = {
       ...editingProduct,
       categoryName: catObj?.name || editingProduct.categoryName,
+      fabricDetails: editingProduct.fabricDetails
+        .map((s) => s.trim())
+        .filter(Boolean),
+      variants: editingProduct.variants.map((v) => ({
+        size: v.size.trim() || 'Standart',
+        sku: v.sku.trim(),
+        barcode: v.barcode?.trim() || undefined,
+        color: v.color?.trim() || undefined,
+        stock: Math.max(0, Number(v.stock) || 0),
+      })),
     };
 
     updateProduct(finalized);
@@ -492,7 +564,7 @@ export default function AdminDashboardPage() {
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Ürün adı, SKU kodu (Örn: VSP-COR) veya açıklama ile ara..."
+                placeholder="Ürün adı, SKU kodu veya barkod (Örn: VSP-COR, 869...) ile ara..."
                 className="w-full pl-10 pr-4 py-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-xs"
               />
             </div>
@@ -553,11 +625,7 @@ export default function AdminDashboardPage() {
                 <tr className="border-b border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)]">
                   <th className="p-4">Ürün & Medya Galerisi</th>
                   <th className="p-4">Fiyat / İndirim</th>
-                  <th className="p-4 text-center">XS</th>
-                  <th className="p-4 text-center">S</th>
-                  <th className="p-4 text-center">M</th>
-                  <th className="p-4 text-center">L</th>
-                  <th className="p-4 text-center">XL</th>
+                  <th className="p-4">Beden, Barkod & Stoklar (Hızlı Güncelle)</th>
                   <th className="p-4 text-right">Düzenle / Sil</th>
                 </tr>
               </thead>
@@ -661,45 +729,71 @@ export default function AdminDashboardPage() {
                         </span>
                       </td>
 
-                      {(['XS', 'S', 'M', 'L', 'XL'] as const).map((sz) => {
-                        const variant = prod.variants.find((v) => v.size === sz);
-                        const count = variant?.stock || 0;
-                        return (
-                          <td key={sz} className="p-3 text-center">
-                            <div className="inline-flex items-center gap-1 bg-[var(--bg-surface)] px-1.5 py-1 rounded-lg border border-[var(--border-subtle)]">
-                              <button
-                                type="button"
-                                onClick={() =>
-                                  updateVariantStock(prod.id, sz, count - 1)
-                                }
-                                className="px-1 font-bold hover:text-[var(--accent-primary)] cursor-pointer"
+                      <td className="p-4">
+                        <div className="flex flex-wrap gap-2">
+                          {prod.variants.map((variant) => {
+                            const count = variant.stock || 0;
+                            return (
+                              <div
+                                key={`${variant.size}-${variant.sku}`}
+                                className="flex flex-col items-center gap-1 bg-[var(--bg-surface)] px-2.5 py-1.5 rounded-xl border border-[var(--border-subtle)] min-w-[78px]"
+                                title={`SKU: ${variant.sku}${variant.barcode ? ` | Barkod: ${variant.barcode}` : ''}`}
                               >
-                                -
-                              </button>
-                              <span
-                                className={`w-5 text-center font-bold ${
-                                  count === 0
-                                    ? 'text-red-500'
-                                    : count <= 3
-                                    ? 'text-amber-500'
-                                    : 'text-emerald-500'
-                                }`}
-                              >
-                                {count}
-                              </span>
-                              <button
-                                type="button"
-                                onClick={() =>
-                                  updateVariantStock(prod.id, sz, count + 1)
-                                }
-                                className="px-1 font-bold hover:text-[var(--accent-primary)] cursor-pointer"
-                              >
-                                +
-                              </button>
-                            </div>
-                          </td>
-                        );
-                      })}
+                                <span className="text-[10px] font-bold text-[var(--text-secondary)]">
+                                  {variant.size}
+                                  {variant.color ? ` • ${variant.color}` : ''}
+                                </span>
+                                <div className="inline-flex items-center gap-1">
+                                  <button
+                                    type="button"
+                                    onClick={() =>
+                                      updateVariantStock(
+                                        prod.id,
+                                        variant.size,
+                                        count - 1
+                                      )
+                                    }
+                                    className="px-1 font-bold hover:text-[var(--accent-primary)] cursor-pointer"
+                                    aria-label={`${variant.size} stok azalt`}
+                                  >
+                                    -
+                                  </button>
+                                  <span
+                                    className={`w-5 text-center font-bold ${
+                                      count === 0
+                                        ? 'text-red-500'
+                                        : count <= 3
+                                        ? 'text-amber-500'
+                                        : 'text-emerald-500'
+                                    }`}
+                                  >
+                                    {count}
+                                  </span>
+                                  <button
+                                    type="button"
+                                    onClick={() =>
+                                      updateVariantStock(
+                                        prod.id,
+                                        variant.size,
+                                        count + 1
+                                      )
+                                    }
+                                    className="px-1 font-bold hover:text-[var(--accent-primary)] cursor-pointer"
+                                    aria-label={`${variant.size} stok artır`}
+                                  >
+                                    +
+                                  </button>
+                                </div>
+                                {variant.barcode && (
+                                  <span className="text-[9px] font-mono text-[var(--text-secondary)]">
+                                    {variant.barcode}
+                                  </span>
+                                )}
+                              </div>
+                            );
+                          })}
+                        </div>
+                      </td>
 
                       <td className="p-4 text-right">
                         <div className="inline-flex items-center gap-1.5">
@@ -823,8 +917,10 @@ export default function AdminDashboardPage() {
               <input
                 type="number"
                 required
+                min={1}
                 value={price}
                 onChange={(e) => setPrice(e.target.value)}
+                placeholder="Örn: 1790"
                 className="w-full p-2.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)]"
               />
             </div>
@@ -835,8 +931,10 @@ export default function AdminDashboardPage() {
               </label>
               <input
                 type="number"
+                min={0}
                 value={compareAtPrice}
                 onChange={(e) => setCompareAtPrice(e.target.value)}
+                placeholder="Opsiyonel (Örn: 2250)"
                 className="w-full p-2.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)]"
               />
             </div>
@@ -881,6 +979,7 @@ export default function AdminDashboardPage() {
                 rows={3}
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
+                placeholder="Ürünün kumaş, kesim, balen ve tasarım detaylarını yazın..."
                 className="w-full p-2.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)]"
               />
             </div>
@@ -918,7 +1017,18 @@ export default function AdminDashboardPage() {
                 </label>
               </div>
 
+              {uploadError && (
+                <div className="p-3 rounded-xl bg-red-500/15 border border-red-500/30 text-red-500 font-medium">
+                  {uploadError}
+                </div>
+              )}
+
               {/* Current Media Thumbnails */}
+              {newProductMedia.length === 0 ? (
+                <p className="text-[11px] text-[var(--text-secondary)] italic">
+                  Henüz medya eklenmedi. Bilgisayardan yükleyebilir veya aşağıdan görsel/video URL&apos;si ekleyebilirsiniz.
+                </p>
+              ) : (
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                 {newProductMedia.map((med, idx) => (
                   <div
@@ -967,6 +1077,7 @@ export default function AdminDashboardPage() {
                   </div>
                 ))}
               </div>
+              )}
 
               {/* Optional manual URL add */}
               <div className="flex flex-wrap gap-2 pt-2 border-t border-[var(--border-subtle)]">
@@ -1010,32 +1121,144 @@ export default function AdminDashboardPage() {
               </div>
             </div>
 
-            <div className="sm:col-span-2">
-              <label className="block font-semibold mb-2">
-                Beden Bazlı Başlangıç Stokları
-              </label>
-              <div className="grid grid-cols-5 gap-3">
-                {(['XS', 'S', 'M', 'L', 'XL'] as const).map((sz) => (
+            <div className="sm:col-span-2 p-4 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] space-y-4">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <label className="block font-semibold text-sm">
+                    Beden Şablonu, SKU, Barkod &amp; Başlangıç Stokları
+                  </label>
+                  <span className="text-[11px] text-[var(--text-secondary)]">
+                    Trendyol ve depo eşleştirmesi için her bedene özel SKU ve Barkod (EAN/GTIN) girebilirsiniz.
+                  </span>
+                </div>
+                <LuxurySelect
+                  value={sizeTemplate}
+                  onChange={handleSizeTemplateChange}
+                  className="min-w-[230px]"
+                  options={Object.entries(SIZE_TEMPLATES).map(([k, v]) => ({
+                    value: k,
+                    label: v.label,
+                  }))}
+                />
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                {newVariants.map((v, idx) => (
                   <div
-                    key={sz}
-                    className="p-2.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-center"
+                    key={`${v.size}-${idx}`}
+                    className="p-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] space-y-2"
                   >
-                    <span className="font-bold block mb-1">{sz} Beden</span>
-                    <input
-                      type="number"
-                      min={0}
-                      value={stockBySize[sz]}
-                      onChange={(e) =>
-                        setStockBySize((prev) => ({
-                          ...prev,
-                          [sz]: Number(e.target.value),
-                        }))
-                      }
-                      className="w-full p-1.5 text-center rounded border border-[var(--border-subtle)] bg-[var(--bg-canvas)] font-bold"
-                    />
+                    <div className="flex items-center justify-between gap-2">
+                      <input
+                        type="text"
+                        value={v.size}
+                        onChange={(e) => {
+                          const next = [...newVariants];
+                          next[idx] = { ...v, size: e.target.value };
+                          setNewVariants(next);
+                        }}
+                        placeholder="Beden (Örn: S)"
+                        className="w-24 p-1.5 rounded border border-[var(--border-subtle)] bg-[var(--bg-canvas)] font-bold text-xs"
+                      />
+                      {newVariants.length > 1 && (
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setNewVariants(newVariants.filter((_, i) => i !== idx))
+                          }
+                          className="text-[11px] text-red-500 hover:underline cursor-pointer"
+                        >
+                          Kaldır
+                        </button>
+                      )}
+                    </div>
+                    <div className="grid grid-cols-2 gap-2">
+                      <div>
+                        <span className="block text-[10px] text-[var(--text-secondary)] mb-0.5">
+                          SKU Kodu
+                        </span>
+                        <input
+                          type="text"
+                          value={v.sku}
+                          onChange={(e) => {
+                            const next = [...newVariants];
+                            next[idx] = { ...v, sku: e.target.value };
+                            setNewVariants(next);
+                          }}
+                          placeholder="Otomatik"
+                          className="w-full p-1.5 rounded border border-[var(--border-subtle)] bg-[var(--bg-canvas)] font-mono text-[11px]"
+                        />
+                      </div>
+                      <div>
+                        <span className="block text-[10px] text-[var(--text-secondary)] mb-0.5">
+                          Stok Adedi
+                        </span>
+                        <input
+                          type="number"
+                          min={0}
+                          value={v.stock}
+                          onChange={(e) => {
+                            const next = [...newVariants];
+                            next[idx] = {
+                              ...v,
+                              stock: Math.max(0, Number(e.target.value) || 0),
+                            };
+                            setNewVariants(next);
+                          }}
+                          className="w-full p-1.5 text-center rounded border border-[var(--border-subtle)] bg-[var(--bg-canvas)] font-bold"
+                        />
+                      </div>
+                    </div>
+                    <div className="grid grid-cols-2 gap-2">
+                      <div>
+                        <span className="block text-[10px] text-[var(--text-secondary)] mb-0.5">
+                          Barkod (EAN/GTIN)
+                        </span>
+                        <input
+                          type="text"
+                          value={v.barcode || ''}
+                          onChange={(e) => {
+                            const next = [...newVariants];
+                            next[idx] = { ...v, barcode: e.target.value };
+                            setNewVariants(next);
+                          }}
+                          placeholder="869..."
+                          className="w-full p-1.5 rounded border border-[var(--border-subtle)] bg-[var(--bg-canvas)] font-mono text-[11px]"
+                        />
+                      </div>
+                      <div>
+                        <span className="block text-[10px] text-[var(--text-secondary)] mb-0.5">
+                          Renk (Opsiyonel)
+                        </span>
+                        <input
+                          type="text"
+                          value={v.color || ''}
+                          onChange={(e) => {
+                            const next = [...newVariants];
+                            next[idx] = { ...v, color: e.target.value };
+                            setNewVariants(next);
+                          }}
+                          placeholder="Siyah"
+                          className="w-full p-1.5 rounded border border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[11px]"
+                        />
+                      </div>
+                    </div>
                   </div>
                 ))}
               </div>
+
+              <button
+                type="button"
+                onClick={() =>
+                  setNewVariants((prev) => [
+                    ...prev,
+                    { size: 'Yeni Beden', sku: '', barcode: '', color: '', stock: 0 },
+                  ])
+                }
+                className="px-3.5 py-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] text-xs font-semibold hover:border-[var(--accent-primary)] cursor-pointer"
+              >
+                + Özel Beden / Renk Satırı Ekle
+              </button>
             </div>
             <div className="sm:col-span-2">
               <label className="block font-semibold mb-1.5">Yayın Durumu</label>
@@ -1078,6 +1301,12 @@ export default function AdminDashboardPage() {
             </div>
           </div>
 
+          {formError && (
+            <div className="p-3.5 rounded-xl bg-red-500/15 border border-red-500/30 text-red-500 font-medium">
+              {formError}
+            </div>
+          )}
+
           <button
             type="submit"
             className="px-7 py-3.5 rounded-full bg-[var(--accent-primary)] hover:bg-[var(--accent-hover)] text-white font-semibold text-sm cursor-pointer"
@@ -1094,13 +1323,23 @@ export default function AdminDashboardPage() {
         <div className="space-y-4">
           {orders.map((order) => {
             const st = ORDER_STATUS_LABELS[order.status];
+            const draftShipping = shippingDrafts[order.id] ?? {
+              carrier: order.carrier || CARRIER_OPTIONS[0],
+              trackingCode: order.trackingCode || '',
+            };
+            const formattedDate = order.createdAt
+              ? new Date(order.createdAt).toLocaleString('tr-TR', {
+                  dateStyle: 'short',
+                  timeStyle: 'short',
+                })
+              : '';
             return (
               <div
                 key={order.id}
                 className="p-6 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] space-y-4"
               >
                 <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[var(--border-subtle)] pb-4">
-                  <div className="flex items-center gap-3">
+                  <div className="flex flex-wrap items-center gap-3">
                     <span className="font-mono text-sm font-bold px-3 py-1 rounded-lg bg-[var(--bg-surface)] border border-[var(--border-subtle)]">
                       #{order.orderNumber}
                     </span>
@@ -1112,6 +1351,11 @@ export default function AdminDashboardPage() {
                     <span className="text-xs text-[var(--text-secondary)]">
                       {order.customer.isGuest ? 'Üyeliksiz Müşteri' : 'Kayıtlı Üye'}
                     </span>
+                    {formattedDate && (
+                      <span className="text-xs text-[var(--text-secondary)]">
+                        • {formattedDate}
+                      </span>
+                    )}
                   </div>
 
                   <div className="flex items-center gap-3 text-xs">
@@ -1187,11 +1431,8 @@ export default function AdminDashboardPage() {
                           updateOrderStatus(
                             order.id,
                             val as OrderStatus,
-                            val === 'shipped_discreet' && !order.trackingCode
-                              ? `YURTICI-${Math.floor(
-                                  100000000 + Math.random() * 900000000
-                                )}`
-                              : order.trackingCode
+                            draftShipping.trackingCode || order.trackingCode,
+                            draftShipping.carrier || order.carrier
                           )
                         }
                         options={[
@@ -1211,6 +1452,58 @@ export default function AdminDashboardPage() {
                           },
                         ]}
                       />
+                    </div>
+
+                    <div className="p-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] space-y-2">
+                      <span className="font-semibold text-[10px] uppercase tracking-wider text-[var(--text-secondary)] block">
+                        Kargo Firması &amp; Takip No
+                      </span>
+                      <LuxurySelect
+                        value={draftShipping.carrier}
+                        onChange={(val) =>
+                          setShippingDrafts((prev) => ({
+                            ...prev,
+                            [order.id]: { ...draftShipping, carrier: val },
+                          }))
+                        }
+                        options={CARRIER_OPTIONS.map((c) => ({
+                          value: c,
+                          label: c,
+                        }))}
+                      />
+                      <input
+                        type="text"
+                        value={draftShipping.trackingCode}
+                        onChange={(e) =>
+                          setShippingDrafts((prev) => ({
+                            ...prev,
+                            [order.id]: {
+                              ...draftShipping,
+                              trackingCode: e.target.value,
+                            },
+                          }))
+                        }
+                        placeholder="Takip Kodu (Örn: 123456789)"
+                        className="w-full p-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] font-mono text-xs"
+                      />
+                      <button
+                        type="button"
+                        onClick={() => {
+                          updateOrderStatus(
+                            order.id,
+                            order.status,
+                            draftShipping.trackingCode.trim(),
+                            draftShipping.carrier
+                          );
+                          setSavedShippingOrderId(order.id);
+                          setTimeout(() => setSavedShippingOrderId(null), 2000);
+                        }}
+                        className="w-full py-1.5 px-3 rounded-lg bg-[var(--accent-primary)] hover:bg-[var(--accent-hover)] text-white font-semibold text-xs cursor-pointer transition-colors"
+                      >
+                        {savedShippingOrderId === order.id
+                          ? '✓ Kargo Bilgisi Kaydedildi'
+                          : 'Kargo Bilgisini Kaydet'}
+                      </button>
                     </div>
 
                     <button
@@ -1467,10 +1760,47 @@ export default function AdminDashboardPage() {
                   className="w-full p-2.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)]"
                 />
               </div>
+
+              <div className="sm:col-span-2">
+                <label className="block font-semibold mb-1">
+                  Doku &amp; Kumaş Özellikleri (Her satıra 1 madde)
+                </label>
+                <textarea
+                  rows={3}
+                  value={editingProduct.fabricDetails.join('\n')}
+                  onChange={(e) =>
+                    setEditingProduct({
+                      ...editingProduct,
+                      fabricDetails: e.target.value.split('\n'),
+                    })
+                  }
+                  className="w-full p-2.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)]"
+                />
+              </div>
+
+              <div className="sm:col-span-2">
+                <label className="block font-semibold mb-1">Model Ölçüleri</label>
+                <input
+                  type="text"
+                  value={editingProduct.modelMeasurements}
+                  onChange={(e) =>
+                    setEditingProduct({
+                      ...editingProduct,
+                      modelMeasurements: e.target.value,
+                    })
+                  }
+                  className="w-full p-2.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)]"
+                />
+              </div>
             </div>
 
             {/* Media Gallery Manager inside Edit Modal */}
             <div className="p-4 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] space-y-4">
+              {uploadError && (
+                <div className="p-3 rounded-xl bg-red-500/15 border border-red-500/30 text-red-500 font-medium">
+                  {uploadError}
+                </div>
+              )}
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
                   <span className="font-semibold text-sm block">
@@ -1625,49 +1955,152 @@ export default function AdminDashboardPage() {
             </div>
 
             {/* Variants & Stock inside Edit Modal */}
-            <div>
-              <label className="block font-semibold mb-2">
-                Beden Stokları & SKU Kodları
-              </label>
-              <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
+            <div className="space-y-3">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <label className="block font-semibold">
+                  Beden, SKU, Barkod (EAN/GTIN), Renk &amp; Stoklar
+                </label>
+                <button
+                  type="button"
+                  onClick={() =>
+                    setEditingProduct({
+                      ...editingProduct,
+                      variants: [
+                        ...editingProduct.variants,
+                        {
+                          size: 'Yeni Beden',
+                          sku: `${editingProduct.variants[0]?.sku.split('-').slice(0, 2).join('-') || 'VSP-URN'}-NEW`,
+                          barcode: '',
+                          color: '',
+                          stock: 0,
+                        },
+                      ],
+                    })
+                  }
+                  className="px-3 py-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] hover:border-[var(--accent-primary)] font-semibold text-xs cursor-pointer"
+                >
+                  + Beden / Renk Varyantı Ekle
+                </button>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
                 {editingProduct.variants.map((v, idx) => (
                   <div
-                    key={v.size}
-                    className="p-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] space-y-1.5"
+                    key={`${v.size}-${idx}`}
+                    className="p-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] space-y-2"
                   >
-                    <div className="flex justify-between items-center">
-                      <span className="font-bold text-sm">{v.size} Beden</span>
+                    <div className="flex justify-between items-center gap-2">
+                      <input
+                        type="text"
+                        value={v.size}
+                        onChange={(e) => {
+                          const updated = [...editingProduct.variants];
+                          updated[idx] = { ...v, size: e.target.value };
+                          setEditingProduct({
+                            ...editingProduct,
+                            variants: updated,
+                          });
+                        }}
+                        className="w-24 p-1 rounded border border-[var(--border-subtle)] bg-[var(--bg-canvas)] font-bold text-xs"
+                      />
+                      {editingProduct.variants.length > 1 && (
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setEditingProduct({
+                              ...editingProduct,
+                              variants: editingProduct.variants.filter(
+                                (_, i) => i !== idx
+                              ),
+                            })
+                          }
+                          className="text-[11px] text-red-500 hover:underline cursor-pointer"
+                        >
+                          Sil
+                        </button>
+                      )}
                     </div>
-                    <input
-                      type="text"
-                      value={v.sku}
-                      onChange={(e) => {
-                        const updated = [...editingProduct.variants];
-                        updated[idx] = { ...v, sku: e.target.value };
-                        setEditingProduct({
-                          ...editingProduct,
-                          variants: updated,
-                        });
-                      }}
-                      className="w-full p-1.5 rounded border border-[var(--border-subtle)] bg-[var(--bg-canvas)] font-mono text-[10px]"
-                    />
-                    <input
-                      type="number"
-                      min={0}
-                      value={v.stock}
-                      onChange={(e) => {
-                        const updated = [...editingProduct.variants];
-                        updated[idx] = {
-                          ...v,
-                          stock: Math.max(0, Number(e.target.value)),
-                        };
-                        setEditingProduct({
-                          ...editingProduct,
-                          variants: updated,
-                        });
-                      }}
-                      className="w-full p-1.5 rounded border border-[var(--border-subtle)] bg-[var(--bg-canvas)] font-bold text-center"
-                    />
+                    <div className="grid grid-cols-2 gap-2">
+                      <div>
+                        <span className="block text-[10px] text-[var(--text-secondary)]">
+                          SKU
+                        </span>
+                        <input
+                          type="text"
+                          value={v.sku}
+                          onChange={(e) => {
+                            const updated = [...editingProduct.variants];
+                            updated[idx] = { ...v, sku: e.target.value };
+                            setEditingProduct({
+                              ...editingProduct,
+                              variants: updated,
+                            });
+                          }}
+                          className="w-full p-1.5 rounded border border-[var(--border-subtle)] bg-[var(--bg-canvas)] font-mono text-[10px]"
+                        />
+                      </div>
+                      <div>
+                        <span className="block text-[10px] text-[var(--text-secondary)]">
+                          Stok
+                        </span>
+                        <input
+                          type="number"
+                          min={0}
+                          value={v.stock}
+                          onChange={(e) => {
+                            const updated = [...editingProduct.variants];
+                            updated[idx] = {
+                              ...v,
+                              stock: Math.max(0, Number(e.target.value)),
+                            };
+                            setEditingProduct({
+                              ...editingProduct,
+                              variants: updated,
+                            });
+                          }}
+                          className="w-full p-1.5 rounded border border-[var(--border-subtle)] bg-[var(--bg-canvas)] font-bold text-center"
+                        />
+                      </div>
+                    </div>
+                    <div className="grid grid-cols-2 gap-2">
+                      <div>
+                        <span className="block text-[10px] text-[var(--text-secondary)]">
+                          Barkod (EAN/GTIN)
+                        </span>
+                        <input
+                          type="text"
+                          value={v.barcode || ''}
+                          onChange={(e) => {
+                            const updated = [...editingProduct.variants];
+                            updated[idx] = { ...v, barcode: e.target.value };
+                            setEditingProduct({
+                              ...editingProduct,
+                              variants: updated,
+                            });
+                          }}
+                          placeholder="869..."
+                          className="w-full p-1.5 rounded border border-[var(--border-subtle)] bg-[var(--bg-canvas)] font-mono text-[10px]"
+                        />
+                      </div>
+                      <div>
+                        <span className="block text-[10px] text-[var(--text-secondary)]">
+                          Renk
+                        </span>
+                        <input
+                          type="text"
+                          value={v.color || ''}
+                          onChange={(e) => {
+                            const updated = [...editingProduct.variants];
+                            updated[idx] = { ...v, color: e.target.value };
+                            setEditingProduct({
+                              ...editingProduct,
+                              variants: updated,
+                            });
+                          }}
+                          placeholder="Siyah"
+                          className="w-full p-1.5 rounded border border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[10px]"
+                        />
+                      </div>
+                    </div>
                   </div>
                 ))}
               </div>

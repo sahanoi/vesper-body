@@ -15,8 +15,10 @@ const SPICE_BADGES = {
 export function ProductCard({ product }: { product: Product }) {
   const { addToCart } = useStore();
   const [isHovered, setIsHovered] = useState(false);
-  const [selectedSize, setSelectedSize] = useState<'XS' | 'S' | 'M' | 'L' | 'XL'>(
-    product.variants.find((v) => v.stock > 0)?.size || 'S'
+  const [selectedSize, setSelectedSize] = useState<string>(
+    product.variants.find((v) => v.stock > 0)?.size ||
+      product.variants[0]?.size ||
+      'S'
   );
   const [addedFeedback, setAddedFeedback] = useState(false);
 
@@ -139,7 +141,7 @@ export function ProductCard({ product }: { product: Product }) {
         <div className="pt-2 border-t border-[var(--border-subtle)] space-y-2.5">
           <div className="flex items-center justify-between">
             <span className="text-[11px] text-[var(--text-secondary)]">Hızlı Beden:</span>
-            <div className="flex items-center gap-1">
+            <div className="flex flex-wrap items-center justify-end gap-1">
               {product.variants.map((v) => {
                 const out = v.stock <= 0;
                 const active = selectedSize === v.size;
@@ -149,7 +151,7 @@ export function ProductCard({ product }: { product: Product }) {
                     type="button"
                     disabled={out}
                     onClick={() => setSelectedSize(v.size)}
-                    className={`w-6 h-6 rounded text-[10px] font-semibold transition-all cursor-pointer ${
+                    className={`min-w-6 h-6 px-1.5 rounded text-[10px] font-semibold transition-all cursor-pointer ${
                       out
                         ? 'opacity-30 line-through cursor-not-allowed bg-[var(--bg-surface)]'
                         : active

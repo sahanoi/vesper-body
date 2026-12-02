@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import fs from 'fs';
 import path from 'path';
+import { put } from '@vercel/blob';
 import {
   checkRateLimit,
   verifyAdminSessionFromRequest,
@@ -110,8 +111,22 @@ export async function POST(req: NextRequest) {
       const folderType = isVideo ? 'videos' : 'images';
       const timestamp = Date.now();
       const fileName = `${cleanSlug}-${timestamp}-${i + 1}${ext}`;
+      const mimeType = file.type || (isVideo ? 'video/mp4' : 'image/jpeg');
 
-      try {
+      if (process.env.BLOB_READ_WRITE_TOKEN) {
+        const blob = await put(`products/${cleanSlug}/${fileName}`, buffer, {
+          access: 'public',
+          contentType: mimeType,
+          addRandomSuffix: true,
+        });
+
+        uploadedMedia.push({
+          id: `med-${timestamp}-${i}`,
+          type: isVideo ? 'video' : 'image',
+          url: blob.url,
+          alt: `${cleanSlug} - ${i + 1}`,
+        });
+      } else if (process.env.NODE_ENV !== 'production') {
         const targetDir = path.join(
           process.cwd(),
           'public',
@@ -134,16 +149,15 @@ export async function POST(req: NextRequest) {
           url: publicUrl,
           alt: `${cleanSlug} - ${i + 1}`,
         });
-      } catch {
-        const mimeType =
-          file.type || (isVideo ? 'video/mp4' : 'image/jpeg');
-        const dataUrl = `data:${mimeType};base64,${buffer.toString('base64')}`;
-        uploadedMedia.push({
-          id: `med-${timestamp}-${i}`,
-          type: isVideo ? 'video' : 'image',
-          url: dataUrl,
-          alt: `${cleanSlug} - ${i + 1}`,
-        });
+      } else {
+        return NextResponse.json(
+          {
+            ok: false,
+            error:
+              'Bulut medya depolama (Vercel Blob — BLOB_READ_WRITE_TOKEN) yapılandırılmamış. Lütfen Vercel Storage üzerinden Blob mağazası bağlayın veya görsel URL ekleyin.',
+          },
+          { status: 503 }
+        );
       }
     }
 

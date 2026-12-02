@@ -18,8 +18,10 @@ export interface ProductMedia {
 }
 
 export interface SizeVariant {
-  size: 'XS' | 'S' | 'M' | 'L' | 'XL';
+  size: string;
   sku: string;
+  barcode?: string;
+  color?: string;
   stock: number;
 }
 
@@ -54,7 +56,7 @@ export interface CartItem {
   slug: string;
   name: string;
   price: number;
-  size: 'XS' | 'S' | 'M' | 'L' | 'XL';
+  size: string;
   quantity: number;
   imageUrl: string;
   maxStock: number;
@@ -92,6 +94,7 @@ export interface Order {
   paymentTransactionId: string;
   installmentCount: number;
   status: OrderStatus;
+  carrier?: string;
   trackingCode?: string;
   createdAt: string;
 }

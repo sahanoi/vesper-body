@@ -25,8 +25,10 @@ export default function ProductDetailPage() {
   const product = products.find((p) => p.slug === params.slug);
 
   const [activeMediaIndex, setActiveMediaIndex] = useState(0);
-  const [selectedSize, setSelectedSize] = useState<'XS' | 'S' | 'M' | 'L' | 'XL'>(
-    product?.variants.find((v) => v.stock > 0)?.size || 'S'
+  const [selectedSize, setSelectedSize] = useState<string>(
+    product?.variants.find((v) => v.stock > 0)?.size ||
+      product?.variants[0]?.size ||
+      'S'
   );
   const [showSizeGuide, setShowSizeGuide] = useState(false);
   const [hintCopied, setHintCopied] = useState(false);
@@ -252,17 +254,17 @@ export default function ProductDetailPage() {
               </button>
             </div>
 
-            <div className="grid grid-cols-5 gap-2.5">
+            <div className="flex flex-wrap gap-2.5">
               {product.variants.map((variant) => {
                 const out = variant.stock <= 0;
                 const active = selectedSize === variant.size;
                 return (
                   <button
-                    key={variant.size}
+                    key={`${variant.size}-${variant.sku}`}
                     type="button"
                     disabled={out}
                     onClick={() => setSelectedSize(variant.size)}
-                    className={`py-3 rounded-xl border text-xs font-semibold flex flex-col items-center justify-center transition-all cursor-pointer ${
+                    className={`flex-1 min-w-[70px] py-3 px-2 rounded-xl border text-xs font-semibold flex flex-col items-center justify-center transition-all cursor-pointer ${
                       out
                         ? 'opacity-35 line-through cursor-not-allowed bg-[var(--bg-surface)] border-[var(--border-subtle)]'
                         : active

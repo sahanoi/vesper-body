@@ -353,7 +353,7 @@ export default function CheckoutPage() {
             className="w-full py-4 px-6 rounded-full bg-[var(--accent-primary)] hover:bg-[var(--accent-hover)] disabled:opacity-60 text-white text-sm font-semibold flex items-center justify-center gap-2 shadow-lg transition-all cursor-pointer"
           >
             <span>
-              {isSubmitting ? 'Ödeme Sayfası Açılıyor...' : 'Ödeme Sayfasına Geç'}
+              {isSubmitting ? 'Ödeme Sayfası Açılıyor...' : 'Güvenli Ödemeye Geç'}
             </span>
             <ArrowRight className="w-4 h-4" />
           </button>
