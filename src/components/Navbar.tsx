@@ -33,8 +33,8 @@ const ANNOUNCEMENT_ITEMS = [
   },
   {
     icon: 'sparkles',
-    highlight: 'ÖZEL KOMBİN KAMPANYASI:',
-    text: "2. Ürüne Anında %10 İndirim • Tamamlayıcı Ürünlerde %30 İndirim!",
+    highlight: 'HİJYEN MÜHÜRLÜ PAKET:',
+    text: 'Tüm ürünlerimiz kişiye özel koruyucu hijyen bandı ile gönderilir.',
   },
   {
     icon: 'truck',
@@ -110,38 +110,38 @@ export function Navbar() {
         </div>
 
         {/* Main Navigation Row */}
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-2 sm:gap-4">
           {/* Left: Mobile Menu Trigger + Brand Logo + Desktop Category Links */}
-          <div className="flex items-center gap-4 sm:gap-6">
+          <div className="flex items-center gap-2 sm:gap-5 min-w-0">
             <button
               type="button"
               onClick={() => setMobileMenuOpen(true)}
-              className="lg:hidden p-2.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] hover:border-[var(--accent-primary)] transition-colors cursor-pointer"
+              className="lg:hidden p-2 sm:p-2.5 shrink-0 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] hover:border-[var(--accent-primary)] transition-colors cursor-pointer"
               aria-label="Tam Ekran Menüyü Aç"
             >
-              <Menu className="w-5 h-5" />
+              <Menu className="w-4 h-4 sm:w-5 sm:h-5" />
             </button>
 
-            <Link href="/" className="group flex items-center gap-3">
+            <Link href="/" className="group flex items-center gap-2 sm:gap-3 min-w-0">
               <img
                 src="/images/brand/vesper-body-logo.jpg"
                 alt="VESPER BODY Logo"
-                className="w-10 h-10 rounded-full object-cover border border-[var(--border-subtle)] shadow-sm"
+                className="w-8 h-8 sm:w-10 sm:h-10 shrink-0 rounded-full object-cover border border-[var(--border-subtle)] shadow-sm"
               />
-              <div className="flex flex-col">
-                <span className="font-serif-editorial text-2xl sm:text-3xl font-semibold tracking-wider uppercase">
+              <div className="flex flex-col min-w-0">
+                <span className="font-serif-editorial text-base sm:text-2xl lg:text-3xl font-semibold tracking-wider uppercase whitespace-nowrap leading-tight">
                   VESPER BODY
                 </span>
-                <span className="text-[10px] tracking-[0.28em] uppercase text-[var(--text-secondary)] -mt-1">
+                <span className="text-[9px] sm:text-[10px] tracking-[0.14em] sm:tracking-[0.28em] uppercase text-[var(--text-secondary)] whitespace-nowrap">
                   Kadın İç Giyim
                 </span>
               </div>
             </Link>
 
-            <nav className="hidden lg:flex items-center gap-5 ml-6 text-sm">
+            <nav className="hidden lg:flex items-center gap-4 xl:gap-5 ml-4 xl:ml-6 text-sm">
               <Link
                 href="/?kategori=all#vitrin"
-                className="hover:text-[var(--accent-primary)] transition-colors font-medium"
+                className="hover:text-[var(--accent-primary)] transition-colors font-medium whitespace-nowrap"
               >
                 Tüm Koleksiyon
               </Link>
@@ -149,7 +149,7 @@ export function Navbar() {
                 <Link
                   key={cat.slug}
                   href={`/?kategori=${cat.slug}#vitrin`}
-                  className="hover:text-[var(--accent-primary)] transition-colors text-[var(--text-secondary)] hover:text-[var(--text-primary)] flex items-center gap-1"
+                  className="hover:text-[var(--accent-primary)] transition-colors text-[var(--text-secondary)] hover:text-[var(--text-primary)] flex items-center gap-1 whitespace-nowrap"
                 >
                   <span>{cat.name}</span>
                   {cat.badge === 'Gece Koleksiyonu' && (
@@ -163,12 +163,12 @@ export function Navbar() {
           </div>
 
           {/* Right: Moon/Sun Icon Button, Conditional Admin Button (ONLY if Admin logged in), Account, Cart */}
-          <div className="flex items-center gap-2.5 sm:gap-3">
+          <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">
             {/* Icon-Only Moon & Sun Theme Switch */}
             <button
               type="button"
               onClick={toggleAfterDark}
-              className={`w-9 h-9 rounded-full flex items-center justify-center border transition-all cursor-pointer ${
+              className={`w-8 h-8 sm:w-9 sm:h-9 rounded-full flex items-center justify-center border transition-all cursor-pointer ${
                 isAfterDark
                   ? 'bg-[#2a121b] border-[#d4af37]/60 text-[#f5d97e] shadow-[0_0_15px_rgba(184,29,67,0.35)]'
                   : 'bg-[var(--bg-surface)] border-[var(--border-subtle)] text-[var(--text-primary)] hover:border-[var(--accent-primary)]'
@@ -191,7 +191,7 @@ export function Navbar() {
             {isAdmin && (
               <Link
                 href="/admin"
-                className="flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-semibold border border-[var(--accent-primary)]/40 bg-[var(--accent-primary)]/10 text-[var(--accent-primary)] hover:bg-[var(--accent-primary)] hover:text-white transition-all"
+                className="flex items-center gap-1.5 p-2 sm:px-3.5 sm:py-2 rounded-full text-xs font-semibold border border-[var(--accent-primary)]/40 bg-[var(--accent-primary)]/10 text-[var(--accent-primary)] hover:bg-[var(--accent-primary)] hover:text-white transition-all whitespace-nowrap"
                 title="Yönetici & Ürün Paneli"
               >
                 <SlidersHorizontal className="w-3.5 h-3.5" />
@@ -202,7 +202,7 @@ export function Navbar() {
             {/* Member / Guest Account Link */}
             <Link
               href="/hesabim"
-              className="p-2.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] hover:border-[var(--accent-primary)] transition-colors flex items-center gap-1.5 text-xs"
+              className="p-2 sm:p-2.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] hover:border-[var(--accent-primary)] transition-colors flex items-center gap-1.5 text-xs"
               title="Üye Girişi veya Siparişlerim"
             >
               <User className="w-4 h-4" />
@@ -217,7 +217,7 @@ export function Navbar() {
             <button
               type="button"
               onClick={() => setIsCartOpen(true)}
-              className="relative flex items-center gap-2 px-3.5 py-2 rounded-full bg-[var(--accent-primary)] hover:bg-[var(--accent-hover)] text-white text-xs font-medium transition-colors cursor-pointer"
+              className="relative flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-full bg-[var(--accent-primary)] hover:bg-[var(--accent-hover)] text-white text-xs font-medium transition-colors cursor-pointer whitespace-nowrap"
               aria-label="Sepeti Aç"
             >
               <ShoppingBag className="w-4 h-4" />
@@ -367,7 +367,7 @@ export function Navbar() {
             )}
 
             <div className="pt-1 text-center text-[11px] text-[var(--text-secondary)]">
-              🔒 %100 Gizli Paketleme • 2. Ürüne %10, Tamamlayıcı Ürünlere %30 İndirim
+              🔒 %100 Gizli Paketleme • 1.500 TL Üzeri Ücretsiz Gizli Kargo
             </div>
           </div>
         </div>

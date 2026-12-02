@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useParams } from 'next/navigation';
 import Link from 'next/link';
 import {
@@ -14,12 +14,13 @@ import {
   ChevronLeft,
   Flame,
   Info,
+  EyeOff,
 } from 'lucide-react';
 import { useStore } from '@/context/StoreContext';
 
 export default function ProductDetailPage() {
   const params = useParams<{ slug: string }>();
-  const { products, addToCart } = useStore();
+  const { products, addToCart, isAdmin } = useStore();
 
   const product = products.find((p) => p.slug === params.slug);
 
@@ -30,8 +31,23 @@ export default function ProductDetailPage() {
   const [showSizeGuide, setShowSizeGuide] = useState(false);
   const [hintCopied, setHintCopied] = useState(false);
   const [feedbackMsg, setFeedbackMsg] = useState<string | null>(null);
+  const [pageUrl, setPageUrl] = useState('');
 
-  if (!product) {
+  useEffect(() => {
+    setPageUrl(window.location.href);
+  }, [params.slug]);
+
+  useEffect(() => {
+    if (!product) return;
+    if (product.status === 'draft' && !isAdmin) return;
+    const prevTitle = document.title;
+    document.title = `${product.name} | VESPER BODY`;
+    return () => {
+      document.title = prevTitle;
+    };
+  }, [product, isAdmin]);
+
+  if (!product || (product.status === 'draft' && !isAdmin)) {
     return (
       <div className="max-w-4xl mx-auto px-4 py-20 text-center space-y-4">
         <h1 className="font-serif-editorial text-3xl">Ürün Bulunamadı</h1>
@@ -59,8 +75,8 @@ export default function ProductDetailPage() {
   };
 
   const handleDropAHint = () => {
-    const url = typeof window !== 'undefined' ? window.location.href : '';
-    const message = `Bu gece için küçük bir ipucu... VELOURS koleksiyonundan "${product.name}" çok hoşuma gitti (Bedenim: ${selectedSize}) 🖤 İncelemek istersen: ${url}`;
+    const url = pageUrl || (typeof window !== 'undefined' ? window.location.href : '');
+    const message = `Bu gece için küçük bir ipucu... VESPER BODY koleksiyonundan "${product.name}" çok hoşuma gitti (Bedenim: ${selectedSize}) 🖤 İncelemek istersen: ${url}`;
 
     if (typeof navigator !== 'undefined' && navigator.clipboard) {
       navigator.clipboard.writeText(message);
@@ -70,7 +86,7 @@ export default function ProductDetailPage() {
   };
 
   const whatsappHintUrl = () => {
-    const url = typeof window !== 'undefined' ? window.location.href : '';
+    const url = pageUrl || (typeof window !== 'undefined' ? window.location.href : '');
     const text = encodeURIComponent(
       `Küçük bir ipucu bırakıyorum 🖤 "${product.name}" (Bedenim: ${selectedSize}): ${url}`
     );
@@ -79,6 +95,23 @@ export default function ProductDetailPage() {
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+      {product.status === 'draft' && isAdmin && (
+        <div className="mb-6 p-3.5 rounded-2xl border border-amber-500/40 bg-amber-500/10 text-amber-400 text-xs font-medium flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-2">
+            <EyeOff className="w-4 h-4 shrink-0" />
+            <span>
+              <strong>TASLAK ÖNİZLEME</strong> — Bu ürün şu an müşterilere gizlidir. Yayına almak için Yönetici Panelini kullanın.
+            </span>
+          </div>
+          <Link
+            href="/admin"
+            className="underline font-semibold hover:text-amber-300"
+          >
+            Yönetici Paneline Git →
+          </Link>
+        </div>
+      )}
+
       {/* Breadcrumb */}
       <div className="mb-6 flex items-center justify-between text-xs text-[var(--text-secondary)]">
         <Link
@@ -174,7 +207,7 @@ export default function ProductDetailPage() {
               <span>•</span>
               <span className="text-xs px-2.5 py-0.5 rounded-full bg-[var(--bg-surface)] border border-[var(--border-subtle)] font-medium">
                 {product.spiceLevel === 'daring'
-                  ? '🖤 Cesur / After Dark'
+                  ? '🖤 Gece Koleksiyonu'
                   : product.spiceLevel === 'seductive'
                   ? '🔥 Çekici & İddialı'
                   : '🌸 Romantik & Zarif'}
@@ -254,7 +287,7 @@ export default function ProductDetailPage() {
             {showSizeGuide && (
               <div className="p-4 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-xs space-y-2">
                 <div className="font-semibold flex justify-between">
-                  <span>VELOURS Uluslararası Beden Rehberi (cm)</span>
+                  <span>VESPER BODY Uluslararası Beden Rehberi (cm)</span>
                   <button
                     type="button"
                     onClick={() => setShowSizeGuide(false)}
@@ -306,12 +339,12 @@ export default function ProductDetailPage() {
               </div>
             )}
 
-            {/* Naughty Touch: "Drop a Hint" (Partnerine İpucu Bırak) */}
+            {/* Özel Hediye Paylaşımı */}
             <div className="p-4 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] space-y-2.5">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-semibold flex items-center gap-1.5 text-[var(--accent-primary)]">
                   <Sparkles className="w-4 h-4" />
-                  Naughty Touch: Partnerine İpucu Bırak
+                  Özel Hediye Paylaşımı: Sevdiklerine İpucu Bırak
                 </span>
                 <span className="text-[10px] text-[var(--text-secondary)]">
                   Seçili Beden: {selectedSize}

@@ -28,6 +28,7 @@ export interface Product {
   slug: string;
   name: string;
   subtitle: string;
+  status?: 'published' | 'draft';
   category: CategorySlug;
   categoryName: string;
   price: number;

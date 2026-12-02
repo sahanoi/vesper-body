@@ -83,6 +83,7 @@ interface StoreContextType {
     status: OrderStatus,
     trackingCode?: string
   ) => void;
+  deleteOrder: (orderId: string) => void;
 }
 
 const StoreContext = createContext<StoreContextType | undefined>(undefined);
@@ -712,6 +713,15 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     });
   };
 
+  const deleteOrder = (orderId: string) => {
+    setOrders((prev) => {
+      const next = prev.filter((o) => o.id !== orderId);
+      localStorage.setItem(STORAGE_KEYS.ORDERS, JSON.stringify(next));
+      syncServerStore({ action: 'update_orders', orders: next });
+      return next;
+    });
+  };
+
   const isAdmin = Boolean(currentUser?.isAdmin);
 
   return (
@@ -748,6 +758,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
         orders,
         createOrder,
         updateOrderStatus,
+        deleteOrder,
       }}
     >
       {children}

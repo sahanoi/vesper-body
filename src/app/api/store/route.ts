@@ -26,7 +26,9 @@ export async function GET(req: NextRequest) {
   const isAdminVerified = verifyAdminSessionFromRequest(req);
 
   return NextResponse.json({
-    products: db.products,
+    products: isAdminVerified
+      ? db.products
+      : db.products.filter((p) => p.status !== 'draft'),
     orders: db.orders,
     users: stripPasswords(db.users),
     isAdminSessionValid: isAdminVerified,
@@ -207,7 +209,17 @@ export async function POST(req: NextRequest) {
           Math.min(20, Math.floor(Number(item.quantity) || 1))
         );
 
-        if (!dbProd || !dbVariant || dbVariant.stock < qty) {
+        if (!dbProd || dbProd.status === 'draft') {
+          return NextResponse.json(
+            {
+              ok: false,
+              error: `${item.name} şu an satışa kapalıdır.`,
+            },
+            { status: 400 }
+          );
+        }
+
+        if (!dbVariant || dbVariant.stock < qty) {
           return NextResponse.json(
             {
               ok: false,

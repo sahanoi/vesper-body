@@ -130,7 +130,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     isNewArrival: true,
     isAfterDarkExclusive: true,
     description:
-      'Ultra ince ince tül mikro-tül zemin üzerine işlenen el yapımı çiçek kabartmalarıyla Nocturne Babydoll; vücudu sararak gizemli ve zarif ve iddialı bir hava katar. Hareket halindeki ışık kırılmalarıyla büyüleyici bir duruş sergiler.',
+      'Ultra ince mikro-tül zemin üzerine işlenen el yapımı çiçek kabartmalarıyla Nocturne Babydoll; vücudu sararak gizemli, zarif ve iddialı bir hava katar. Hareket halindeki ışık kırılmalarıyla büyüleyici bir duruş sergiler.',
     fabricDetails: [
       '%85 Mikro-Tül, %15 İpeksi Polyamid',
       'Yırtılmaya karşı güçlendirilmiş esnek dantel örgüsü',
@@ -476,7 +476,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     isNewArrival: false,
     isAfterDarkExclusive: true,
     description:
-      'Zamansız siyahın zarif ve iddialı gücü. İtalyan tülü ve kirpik uçlu Fransız dantelinin kusursuz dengesiyle tasarlanan Noir Bodysuit, göğsü destekleyen balenleri ve ince tül gövde panelleriyle Gece Koleksiyonu koleksiyonunun en çok aranan parçalarındandır.',
+      "Zamansız siyahın zarif ve iddialı gücü. İtalyan tülü ve kirpik uçlu Fransız dantelinin kusursuz dengesiyle tasarlanan Noir Bodysuit, göğsü destekleyen balenleri ve ince tül gövde panelleriyle Gece Koleksiyonu'nun en çok aranan parçalarındandır.",
     fabricDetails: [
       '%80 İtalyan Tülü, %20 Fransız Danteli',
       'Balenli dikleştirici kuplar',

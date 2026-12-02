@@ -17,10 +17,11 @@ import {
   Upload,
   X,
   Star,
-  RotateCcw,
   Search,
   Lock,
   LogOut,
+  Eye,
+  EyeOff,
 } from 'lucide-react';
 import { useStore } from '@/context/StoreContext';
 import { CATEGORIES } from '@/data/initial-catalog';
@@ -67,9 +68,9 @@ export default function AdminDashboardPage() {
     updateProduct,
     deleteProduct,
     updateVariantStock,
-    resetToInitialProducts,
     orders,
     updateOrderStatus,
+    deleteOrder,
     isAdmin,
     loginAdmin,
     logoutUser,
@@ -84,6 +85,7 @@ export default function AdminDashboardPage() {
   >('inventory');
   const [searchQuery, setSearchQuery] = useState('');
   const [categoryFilter, setCategoryFilter] = useState<string>('all');
+  const [statusFilter, setStatusFilter] = useState<'all' | 'published' | 'draft'>('all');
   const [labelPreviewOrder, setLabelPreviewOrder] = useState<Order | null>(null);
 
   // Edit Product Modal State
@@ -96,6 +98,7 @@ export default function AdminDashboardPage() {
   // Add New Product Form State
   const [name, setName] = useState('');
   const [subtitle, setSubtitle] = useState('');
+  const [productStatus, setProductStatus] = useState<'draft' | 'published'>('draft');
   const [category, setCategory] = useState<CategorySlug>('bodysuit-tulum');
   const [spiceLevel, setSpiceLevel] = useState<SpiceLevel>('seductive');
   const [price, setPrice] = useState('1790');
@@ -148,7 +151,13 @@ export default function AdminDashboardPage() {
     0
   );
 
+  const publishedCount = products.filter((p) => p.status !== 'draft').length;
+  const draftCount = products.filter((p) => p.status === 'draft').length;
+
   const filteredProducts = products.filter((p) => {
+    const isDraft = p.status === 'draft';
+    if (statusFilter === 'published' && isDraft) return false;
+    if (statusFilter === 'draft' && !isDraft) return false;
     if (categoryFilter !== 'all' && p.category !== categoryFilter) return false;
     if (searchQuery.trim()) {
       const q = searchQuery.toLowerCase();
@@ -211,6 +220,7 @@ export default function AdminDashboardPage() {
       slug: `${slug}-${Date.now().toString().slice(-3)}`,
       name,
       subtitle: subtitle || 'Özel Tasarım Lüks İç Giyim Seti',
+      status: productStatus,
       category,
       categoryName: catObj?.name || 'Koleksiyon',
       price: Number(price) || 1690,
@@ -359,28 +369,11 @@ export default function AdminDashboardPage() {
             Mağaza, Ürün & Sipariş Yönetimi
           </h1>
           <p className="text-xs text-[var(--text-secondary)] mt-0.5">
-            Tüm ürünler (`src/data/database.json`) gerçek zamanlı olarak düzenlenebilir, yeni fotoğraf/video yüklenebilir ve stok/siparişler yönetilebilir.
+            Tüm ürünler gerçek zamanlı olarak düzenlenebilir, yeni fotoğraf/video yüklenebilir ve stok/siparişler yönetilebilir.
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2.5">
-          <button
-            type="button"
-            onClick={() => {
-              if (
-                confirm(
-                  'Kataloğu yüklenen 17 orijinal ürün ve görsellerle sıfırlamak istiyor musunuz?'
-                )
-              ) {
-                resetToInitialProducts();
-              }
-            }}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-elevated)] text-xs font-semibold hover:border-[var(--accent-primary)] cursor-pointer"
-          >
-            <RotateCcw className="w-3.5 h-3.5" />
-            <span>Orijinal 17 Ürünü Yükle</span>
-          </button>
-
           <Link
             href="/"
             className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[var(--accent-primary)] text-white text-xs font-semibold hover:bg-[var(--accent-hover)]"
@@ -405,11 +398,11 @@ export default function AdminDashboardPage() {
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <div className="p-5 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)]">
           <span className="text-xs text-[var(--text-secondary)]">
-            Aktif Koleksiyon Ürünü
+            Koleksiyon Ürünleri
           </span>
           <p className="text-2xl font-bold mt-1">{products.length} Ürün</p>
           <span className="text-[11px] text-emerald-500">
-            Tamamı Düzenlenebilir (Fotoğraf + Video)
+            Yayında: {publishedCount} • Taslak: {draftCount}
           </span>
         </div>
 
@@ -505,6 +498,27 @@ export default function AdminDashboardPage() {
             </div>
 
             <div className="flex flex-wrap items-center gap-2 text-xs">
+              <div className="inline-flex items-center rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-0.5">
+                {(['all', 'published', 'draft'] as const).map((st) => (
+                  <button
+                    key={st}
+                    type="button"
+                    onClick={() => setStatusFilter(st)}
+                    className={`px-3 py-1.5 rounded-lg font-semibold transition-colors cursor-pointer ${
+                      statusFilter === st
+                        ? 'bg-[var(--accent-primary)] text-white'
+                        : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+                    }`}
+                  >
+                    {st === 'all'
+                      ? `Tümü (${products.length})`
+                      : st === 'published'
+                      ? `Yayında (${publishedCount})`
+                      : `Taslak (${draftCount})`}
+                  </button>
+                ))}
+              </div>
+
               <LuxurySelect
                 value={categoryFilter}
                 onChange={(val) => setCategoryFilter(val)}
@@ -581,7 +595,37 @@ export default function AdminDashboardPage() {
                             <span className="block text-[11px] text-[var(--text-secondary)]">
                               {prod.categoryName} • SKU: <strong>{prod.variants[0]?.sku.split('-').slice(0, 2).join('-')}</strong>
                             </span>
-                            <div className="flex items-center gap-2 mt-1">
+                            <div className="flex flex-wrap items-center gap-2 mt-1">
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  updateProduct({
+                                    ...prod,
+                                    status:
+                                      prod.status === 'draft'
+                                        ? 'published'
+                                        : 'draft',
+                                  })
+                                }
+                                title="Tek tıkla Yayında / Taslak durumunu değiştir"
+                                className={`inline-flex items-center gap-1 text-[10px] px-2 py-0.5 rounded-full font-semibold border cursor-pointer transition-colors ${
+                                  prod.status === 'draft'
+                                    ? 'bg-amber-500/15 text-amber-500 border-amber-500/30 hover:bg-amber-500/25'
+                                    : 'bg-emerald-500/15 text-emerald-500 border-emerald-500/30 hover:bg-emerald-500/25'
+                                }`}
+                              >
+                                {prod.status === 'draft' ? (
+                                  <>
+                                    <EyeOff className="w-3 h-3" />
+                                    <span>Taslak (Gizli)</span>
+                                  </>
+                                ) : (
+                                  <>
+                                    <Eye className="w-3 h-3" />
+                                    <span>Yayında</span>
+                                  </>
+                                )}
+                              </button>
                               <span className="text-[10px] px-2 py-0.5 rounded bg-[var(--bg-surface)] border border-[var(--border-subtle)]">
                                 📷 {imgCount} Fotoğraf
                               </span>
@@ -714,7 +758,11 @@ export default function AdminDashboardPage() {
           {productAddedSuccess && (
             <div className="p-4 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-500 font-semibold flex items-center gap-2">
               <CheckCircle2 className="w-4 h-4" />
-              <span>Yeni ürün veritabanına kaydedildi ve vitrinde yayına alındı!</span>
+              <span>
+                {productStatus === 'draft'
+                  ? 'Yeni ürün taslak olarak kaydedildi (müşterilere gizli).'
+                  : 'Yeni ürün kaydedildi ve vitrinde yayına alındı!'}
+              </span>
             </div>
           )}
 
@@ -989,13 +1037,54 @@ export default function AdminDashboardPage() {
                 ))}
               </div>
             </div>
+            <div className="sm:col-span-2">
+              <label className="block font-semibold mb-1.5">Yayın Durumu</label>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <button
+                  type="button"
+                  onClick={() => setProductStatus('draft')}
+                  className={`p-3 rounded-xl border text-left transition-all cursor-pointer flex items-center gap-2.5 ${
+                    productStatus === 'draft'
+                      ? 'border-amber-500 bg-amber-500/10 text-amber-400'
+                      : 'border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)]'
+                  }`}
+                >
+                  <EyeOff className="w-4 h-4 shrink-0" />
+                  <div>
+                    <span className="font-semibold block">Taslak (Vitrine Gizli)</span>
+                    <span className="text-[11px] opacity-80">
+                      Fotoğraf ve stokları tamamlayana kadar müşteriler görmez.
+                    </span>
+                  </div>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setProductStatus('published')}
+                  className={`p-3 rounded-xl border text-left transition-all cursor-pointer flex items-center gap-2.5 ${
+                    productStatus === 'published'
+                      ? 'border-emerald-500 bg-emerald-500/10 text-emerald-400'
+                      : 'border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)]'
+                  }`}
+                >
+                  <Eye className="w-4 h-4 shrink-0" />
+                  <div>
+                    <span className="font-semibold block">Yayında (Satışa Açık)</span>
+                    <span className="text-[11px] opacity-80">
+                      Kaydettiğiniz anda ana sayfa vitrininde listelenir.
+                    </span>
+                  </div>
+                </button>
+              </div>
+            </div>
           </div>
 
           <button
             type="submit"
             className="px-7 py-3.5 rounded-full bg-[var(--accent-primary)] hover:bg-[var(--accent-hover)] text-white font-semibold text-sm cursor-pointer"
           >
-            Ürünü Veritabanına Kaydet ve Vitrine Çıkar
+            {productStatus === 'draft'
+              ? 'Taslak Olarak Kaydet'
+              : 'Kaydet ve Vitrine Çıkar'}
           </button>
         </form>
       )}
@@ -1132,6 +1221,23 @@ export default function AdminDashboardPage() {
                       <Printer className="w-3.5 h-3.5" />
                       <span>Gizli Kargo Fişi Yazdır</span>
                     </button>
+
+                    <button
+                      type="button"
+                      onClick={() => {
+                        if (
+                          confirm(
+                            `#${order.orderNumber} numaralı siparişi kalıcı olarak silmek istiyor musunuz?`
+                          )
+                        ) {
+                          deleteOrder(order.id);
+                        }
+                      }}
+                      className="w-full py-2 px-4 rounded-xl border border-red-500/30 bg-red-500/10 hover:bg-red-500/20 text-red-500 font-semibold flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
+                    >
+                      <Trash2 className="w-3.5 h-3.5" />
+                      <span>Siparişi Sil</span>
+                    </button>
                   </div>
                 </div>
               </div>
@@ -1168,11 +1274,27 @@ export default function AdminDashboardPage() {
             {editSavedBanner && (
               <div className="p-3.5 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-500 font-semibold flex items-center gap-2">
                 <CheckCircle2 className="w-4 h-4" />
-                <span>Değişiklikler veritabanına (`database.json`) kaydedildi!</span>
+                <span>Değişiklikler kaydedildi!</span>
               </div>
             )}
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="sm:col-span-2">
+                <label className="block font-semibold mb-1">Yayın Durumu</label>
+                <LuxurySelect
+                  value={editingProduct.status || 'published'}
+                  onChange={(val) =>
+                    setEditingProduct({
+                      ...editingProduct,
+                      status: val as 'published' | 'draft',
+                    })
+                  }
+                  options={[
+                    { value: 'published', label: 'Yayında (Vitrine Açık)' },
+                    { value: 'draft', label: 'Taslak (Müşterilere Gizli)' },
+                  ]}
+                />
+              </div>
               <div>
                 <label className="block font-semibold mb-1">Ürün Adı *</label>
                 <input

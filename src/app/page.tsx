@@ -32,6 +32,9 @@ function StorefrontContent() {
   }, [initialCategory]);
 
   const filteredProducts = products.filter((p) => {
+    if (p.status === 'draft') {
+      return false;
+    }
     if (selectedCategory !== 'all' && p.category !== selectedCategory) {
       return false;
     }
@@ -75,7 +78,7 @@ function StorefrontContent() {
                 <>
                   Geceye Ait Kusursuz Dokunuş:{' '}
                   <span className="italic text-[var(--accent-primary)]">
-                    Gece Koleksiyonu
+                    Özel Tasarım
                   </span>
                 </>
               ) : (

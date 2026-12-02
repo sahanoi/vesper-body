@@ -47,7 +47,7 @@ export default function CheckoutPage() {
   } = useStore();
 
   const [discreetAccepted, setDiscreetAccepted] = useState(true);
-  const [hygieneAccepted, setHygieneAccepted] = useState(true);
+  const [hygieneAccepted, setHygieneAccepted] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
 
@@ -239,11 +239,16 @@ export default function CheckoutPage() {
 
           {/* Optional Gift Note */}
           <div className="pt-4 border-t border-[var(--border-subtle)]">
-            <label className="flex items-center gap-1.5 text-xs font-medium mb-2 text-[var(--accent-primary)]">
+            <label
+              htmlFor="gift-mystery-note"
+              className="flex items-center gap-1.5 text-xs font-medium mb-2 text-[var(--accent-primary)]"
+            >
               <Sparkles className="w-3.5 h-3.5" />
               Gizli Zarf Notu (İsteğe Bağlı)
             </label>
             <input
+              id="gift-mystery-note"
+              name="giftMysteryNote"
               type="text"
               value={giftMysteryNote}
               onChange={(e) => setGiftMysteryNote(e.target.value)}
@@ -272,8 +277,13 @@ export default function CheckoutPage() {
 
           {/* Minimal Checkboxes */}
           <div className="space-y-2.5 text-xs">
-            <label className="flex items-start gap-2.5 cursor-pointer">
+            <label
+              htmlFor="discreet-accepted"
+              className="flex items-start gap-2.5 cursor-pointer"
+            >
               <input
+                id="discreet-accepted"
+                name="discreetAccepted"
                 type="checkbox"
                 checked={discreetAccepted}
                 onChange={(e) => setDiscreetAccepted(e.target.checked)}
@@ -288,8 +298,13 @@ export default function CheckoutPage() {
               </span>
             </label>
 
-            <label className="flex items-start gap-2.5 cursor-pointer">
+            <label
+              htmlFor="hygiene-accepted"
+              className="flex items-start gap-2.5 cursor-pointer"
+            >
               <input
+                id="hygiene-accepted"
+                name="hygieneAccepted"
                 type="checkbox"
                 checked={hygieneAccepted}
                 onChange={(e) => setHygieneAccepted(e.target.checked)}
@@ -303,6 +318,14 @@ export default function CheckoutPage() {
                   className="underline text-[var(--text-primary)] hover:text-[var(--accent-primary)]"
                 >
                   Mesafeli Satış Sözleşmesi
+                </Link>
+                &apos;ni,{' '}
+                <Link
+                  href="/gizlilik-ve-kvkk"
+                  target="_blank"
+                  className="underline text-[var(--text-primary)] hover:text-[var(--accent-primary)]"
+                >
+                  KVKK Aydınlatma Metni
                 </Link>
                 &apos;ni ve{' '}
                 <Link

@@ -159,6 +159,7 @@ export function CartDrawer() {
                             )
                           }
                           className="p-1.5 hover:bg-[var(--bg-surface)] cursor-pointer"
+                          aria-label="Adet Azalt"
                         >
                           <Minus className="w-3 h-3" />
                         </button>
@@ -175,6 +176,7 @@ export function CartDrawer() {
                             )
                           }
                           className="p-1.5 hover:bg-[var(--bg-surface)] cursor-pointer"
+                          aria-label="Adet Artır"
                         >
                           <Plus className="w-3 h-3" />
                         </button>
