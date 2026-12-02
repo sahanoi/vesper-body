@@ -4,6 +4,7 @@ import { StoreProvider } from '@/context/StoreContext';
 import { Navbar } from '@/components/Navbar';
 import { CartDrawer } from '@/components/CartDrawer';
 import { Footer } from '@/components/Footer';
+import { Analytics } from '@vercel/analytics/next';
 
 export const metadata: Metadata = {
   title: 'VESPER BODY — Lüks Kadın İç Giyim & Ev Giyim | %100 Gizli Paketleme',
@@ -37,6 +38,7 @@ export default function RootLayout({
           <main className="flex-1">{children}</main>
           <Footer />
         </StoreProvider>
+        <Analytics />
       </body>
     </html>
   );
