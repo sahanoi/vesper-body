@@ -25,7 +25,7 @@ export function Footer() {
             <Lock className="w-5 h-5" />
           </div>
           <div>
-            <h4 className="text-sm font-semibold">PayTR 3D Secure Güvencesi</h4>
+            <h4 className="text-sm font-semibold">256-Bit SSL &amp; 3D Secure Ödeme</h4>
             <p className="text-xs text-[var(--text-secondary)] mt-1">
               256-Bit SSL ve 3D Secure ile kredi kartı, banka kartı ve taksitli ödeme.
             </p>
@@ -99,7 +99,7 @@ export function Footer() {
             <li><Link href="/hesabim" className="hover:underline">Üye Girişi & Sipariş Geçmişi</Link></li>
             <li><Link href="/mesafeli-satis-sozlesmesi" className="hover:underline">Mesafeli Satış Sözleşmesi</Link></li>
             <li><Link href="/iptal-iade-kosullari" className="hover:underline">İptal, İade & Teslimat Koşulları</Link></li>
-            <li><Link href="/gizlilik-ve-kvkk" className="hover:underline">Gizlilik Politikası & KVKK</Link></li>
+            <li><Link href="/gizlilik-ve-kvkk" className="hover:underline">Gizlilik, Çerez Politikası &amp; KVKK</Link></li>
           </ul>
         </div>
 

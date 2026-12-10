@@ -312,7 +312,7 @@ export const INITIAL_PRODUCTS: Product[] = [
   },
   {
     id: 'prod-amour-ruffle',
-    slug: 'amour-firfirli-balenli-fantezi-boudoir-takimi',
+    slug: 'amour-firfirli-balenli-ozel-tasarim-dantel-takim',
     name: 'Amour Fırfırlı Balenli Özel Tasarım Dantel Takım',
     subtitle: 'Fiyonklu Balenli Göğüs Tasarımı, Gerdanlık Choker ve Mikro Fırfırlı Etek Seti',
     category: 'sutyen-takimlari',

@@ -17,6 +17,15 @@ const nextConfig = {
       },
     ],
   },
+  async redirects() {
+    return [
+      {
+        source: '/urun/amour-firfirli-balenli-fantezi-boudoir-takimi',
+        destination: '/urun/amour-firfirli-balenli-ozel-tasarim-dantel-takim',
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     return [
       {

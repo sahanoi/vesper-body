@@ -80,6 +80,16 @@ async function readCloudKv(): Promise<DatabaseSchema | null> {
       if (!Array.isArray(parsed.users) || parsed.users.length === 0) {
         parsed.users = INITIAL_USERS;
       }
+      let needsSlugMigration = false;
+      for (const p of parsed.products) {
+        if (p.slug === 'amour-firfirli-balenli-fantezi-boudoir-takimi') {
+          p.slug = 'amour-firfirli-balenli-ozel-tasarim-dantel-takim';
+          needsSlugMigration = true;
+        }
+      }
+      if (needsSlugMigration) {
+        await writeCloudKv(parsed);
+      }
       return parsed;
     }
     return null;

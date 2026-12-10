@@ -1,66 +1,6 @@
 {
   "products": [
     {
-      "slug": "deneme-291",
-      "name": "deneme",
-      "subtitle": "Özel Tasarım Lüks İç Giyim Seti",
-      "category": "vucut-coraplari",
-      "categoryName": "Aksesuar & Eldiven",
-      "price": 1,
-      "compareAtPrice": 3,
-      "currency": "TRY",
-      "spiceLevel": "seductive",
-      "isFeatured": true,
-      "isNewArrival": true,
-      "isAfterDarkExclusive": false,
-      "description": "",
-      "fabricDetails": [
-        "%82 Fransız Danteli ve İtalyan Tülü, %18 Elastan",
-        "%100 Saf Pamuklu İç Ağ Astarı",
-        "Koruyucu Hijyen Bandı ve %100 Gizli Paketleme"
-      ],
-      "modelMeasurements": "Model Boy: 176 cm | Göğüs: 85, Bel: 60, Kalça: 90 | Üzerindeki Beden: S",
-      "hygieneSealRequired": true,
-      "media": [
-        {
-          "id": "default-1",
-          "type": "image",
-          "url": "/images/products/aura-bride-bodysuit/aura-bride-bodysuit-1.jpg",
-          "alt": "Ürün Görseli 1",
-          "caption": "Ön Görünüm"
-        }
-      ],
-      "variants": [
-        {
-          "size": "XS",
-          "sku": "VSP-DEN-XS",
-          "stock": 5
-        },
-        {
-          "size": "S",
-          "sku": "VSP-DEN-S",
-          "stock": 12
-        },
-        {
-          "size": "M",
-          "sku": "VSP-DEN-M",
-          "stock": 10
-        },
-        {
-          "size": "L",
-          "sku": "VSP-DEN-L",
-          "stock": 5
-        },
-        {
-          "size": "XL",
-          "sku": "VSP-DEN-XL",
-          "stock": 2
-        }
-      ],
-      "id": "prod-1793879680291",
-      "createdAt": "2026-11-05T11:54:40.291Z"
-    },
-    {
       "id": "prod-aura-bride",
       "slug": "aura-bride-ipek-saten-volanli-bodysuit",
       "name": "Aura Bride İpek Saten & Dantel Volanlı Bodysuit",
@@ -403,7 +343,7 @@
     },
     {
       "id": "prod-amour-ruffle",
-      "slug": "amour-firfirli-balenli-fantezi-boudoir-takimi",
+      "slug": "amour-firfirli-balenli-ozel-tasarim-dantel-takim",
       "name": "Amour Fırfırlı Balenli Özel Tasarım Dantel Takım",
       "subtitle": "Fiyonklu Balenli Göğüs Tasarımı, Gerdanlık Choker ve Mikro Fırfırlı Etek Seti",
       "category": "sutyen-takimlari",

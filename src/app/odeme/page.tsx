@@ -270,7 +270,7 @@ export default function CheckoutPage() {
               </span>
             </div>
             <div className="flex justify-between text-base sm:text-lg font-bold pt-2.5 border-t border-[var(--border-subtle)] text-[var(--text-primary)]">
-              <span>Toplam</span>
+              <span>Toplam (KDV Dahil)</span>
               <span>{(cartSubtotal + shippingCost).toLocaleString('tr-TR')} TL</span>
             </div>
           </div>
@@ -311,7 +311,14 @@ export default function CheckoutPage() {
                 className="mt-0.5 accent-[var(--accent-primary)]"
               />
               <span className="text-[11px] sm:text-xs text-[var(--text-secondary)]">
-                Ön Bilgilendirme Formu&apos;nu,{' '}
+                <Link
+                  href="/mesafeli-satis-sozlesmesi"
+                  target="_blank"
+                  className="underline text-[var(--text-primary)] hover:text-[var(--accent-primary)]"
+                >
+                  Ön Bilgilendirme Formu
+                </Link>
+                &apos;nu,{' '}
                 <Link
                   href="/mesafeli-satis-sozlesmesi"
                   target="_blank"

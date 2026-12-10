@@ -1,9 +1,9 @@
 import { COMPANY_INFO } from '@/config/company';
 
 export const metadata = {
-  title: `Gizlilik Politikası ve KVKK Aydınlatma Metni | ${COMPANY_INFO.brandName}`,
+  title: `Gizlilik, Çerez Politikası ve KVKK Aydınlatma Metni | ${COMPANY_INFO.brandName}`,
   description:
-    '6698 sayılı KVKK kapsamında kişisel verilerin korunması, 256-Bit SSL kart güvenliği ve gizli teslimat politikası.',
+    '6698 sayılı KVKK kapsamında kişisel verilerin korunması, çerez (cookie) politikası, 256-Bit SSL kart güvenliği ve gizli teslimat politikası.',
 };
 
 export default function GizlilikVeKvkkPage() {
@@ -14,7 +14,7 @@ export default function GizlilikVeKvkkPage() {
           Veri Güvenliği & Mahremiyet
         </span>
         <h1 className="font-serif-editorial text-3xl sm:text-4xl font-semibold text-[var(--text-primary)]">
-          Gizlilik Politikası ve KVKK Aydınlatma Metni
+          Gizlilik, Çerez Politikası ve KVKK Aydınlatma Metni
         </h1>
         <p className="text-xs text-[var(--text-secondary)]">
           6698 sayılı Kişisel Verilerin Korunması Kanunu (&ldquo;KVKK&rdquo;) uyarınca bilgilendirme metnidir.
@@ -68,6 +68,18 @@ export default function GizlilikVeKvkkPage() {
             Kişisel verilerinizin işlenip işlenmediğini öğrenme, düzeltilmesini veya silinmesini talep etme haklarınızı kullanmak için{' '}
             <strong className="text-[var(--text-primary)]">{COMPANY_INFO.email}</strong> e-posta adresi veya{' '}
             <strong className="text-[var(--text-primary)]">{COMPANY_INFO.address}</strong> adresi üzerinden bizimle iletişime geçebilirsiniz.
+          </p>
+        </section>
+
+        <section className="space-y-2">
+          <h2 className="text-base font-semibold text-[var(--text-primary)]">
+            6. Çerez (Cookie) Politikası
+          </h2>
+          <p>
+            Web sitemizde yalnızca alışveriş sepetinizin korunması, tema tercihinizin hatırlanması ve oturum güvenliğinin sağlanması için <strong className="text-[var(--text-primary)]">zorunlu teknik ve işlevsel çerezler</strong> ile tarayıcı depolama alanları kullanılmaktadır.
+          </p>
+          <p>
+            Üçüncü taraf reklam, takip veya kullanıcı profilleme çerezleri kullanılmamaktadır. Tarayıcınızın ayarlar menüsünden çerezleri dilediğiniz zaman silebilir veya engelleyebilirsiniz; ancak zorunlu teknik depolamanın devre dışı bırakılması sepet ve sipariş adımlarının çalışmasını etkileyebilir.
           </p>
         </section>
       </div>
