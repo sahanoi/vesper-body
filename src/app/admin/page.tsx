@@ -516,39 +516,39 @@ export default function AdminDashboardPage() {
         <button
           type="button"
           onClick={() => setActiveTab('inventory')}
-          className={`px-5 py-2.5 rounded-xl text-xs font-semibold flex items-center gap-2 transition-all cursor-pointer ${
+          className={`w-full sm:w-auto text-left px-5 py-2.5 rounded-xl text-xs font-semibold flex items-center gap-2 transition-all cursor-pointer ${
             activeTab === 'inventory'
               ? 'bg-[var(--accent-primary)] text-white shadow-md'
               : 'bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
           }`}
         >
-          <Layers className="w-4 h-4" />
+          <Layers className="w-4 h-4 shrink-0" />
           <span>1. Ürün Listesi, Düzenleme & Stok Yönetimi ({products.length})</span>
         </button>
 
         <button
           type="button"
           onClick={() => setActiveTab('add-product')}
-          className={`px-5 py-2.5 rounded-xl text-xs font-semibold flex items-center gap-2 transition-all cursor-pointer ${
+          className={`w-full sm:w-auto text-left px-5 py-2.5 rounded-xl text-xs font-semibold flex items-center gap-2 transition-all cursor-pointer ${
             activeTab === 'add-product'
               ? 'bg-[var(--accent-primary)] text-white shadow-md'
               : 'bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
           }`}
         >
-          <PlusCircle className="w-4 h-4" />
+          <PlusCircle className="w-4 h-4 shrink-0" />
           <span>2. Yeni Ürün & Çoklu Fotoğraf/Video Ekle</span>
         </button>
 
         <button
           type="button"
           onClick={() => setActiveTab('orders')}
-          className={`px-5 py-2.5 rounded-xl text-xs font-semibold flex items-center gap-2 transition-all cursor-pointer ${
+          className={`w-full sm:w-auto text-left px-5 py-2.5 rounded-xl text-xs font-semibold flex items-center gap-2 transition-all cursor-pointer ${
             activeTab === 'orders'
               ? 'bg-[var(--accent-primary)] text-white shadow-md'
               : 'bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
           }`}
         >
-          <Package className="w-4 h-4" />
+          <Package className="w-4 h-4 shrink-0" />
           <span>3. Sipariş & Gizli Kargo Yönetimi ({orders.length})</span>
         </button>
       </div>
@@ -558,7 +558,7 @@ export default function AdminDashboardPage() {
         <div className="space-y-4">
           {/* Search & Category Filter Bar */}
           <div className="flex flex-wrap items-center justify-between gap-3 p-4 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)]">
-            <div className="relative flex-1 min-w-[240px]">
+            <div className="relative w-full sm:flex-1 sm:min-w-[240px]">
               <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-[var(--text-secondary)]" />
               <input
                 type="text"
@@ -569,8 +569,8 @@ export default function AdminDashboardPage() {
               />
             </div>
 
-            <div className="flex flex-wrap items-center gap-2 text-xs">
-              <div className="inline-flex items-center rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-0.5">
+            <div className="flex flex-wrap items-center gap-2 text-xs w-full lg:w-auto">
+              <div className="inline-flex flex-wrap items-center rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-0.5 max-w-full">
                 {(['all', 'published', 'draft'] as const).map((st) => (
                   <button
                     key={st}
@@ -594,7 +594,7 @@ export default function AdminDashboardPage() {
               <LuxurySelect
                 value={categoryFilter}
                 onChange={(val) => setCategoryFilter(val)}
-                className="min-w-[230px]"
+                className="w-full sm:w-auto sm:min-w-[230px]"
                 options={[
                   {
                     value: 'all',
@@ -611,7 +611,7 @@ export default function AdminDashboardPage() {
               <button
                 type="button"
                 onClick={() => setActiveTab('add-product')}
-                className="px-4 py-2 rounded-xl bg-[var(--accent-primary)] text-white font-semibold flex items-center gap-1.5 cursor-pointer"
+                className="w-full sm:w-auto justify-center px-4 py-2 rounded-xl bg-[var(--accent-primary)] text-white font-semibold flex items-center gap-1.5 cursor-pointer"
               >
                 <PlusCircle className="w-3.5 h-3.5" />
                 <span>Yeni Ürün Ekle</span>
@@ -619,8 +619,228 @@ export default function AdminDashboardPage() {
             </div>
           </div>
 
-          <div className="overflow-x-auto rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)]">
-            <table className="w-full text-left border-collapse text-xs">
+          {/* Mobile & Tablet Card View (prevents narrow table column collision) */}
+          <div className="lg:hidden space-y-3">
+            {filteredProducts.length === 0 ? (
+              <div className="p-8 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] text-center text-xs text-[var(--text-secondary)]">
+                Aramanızla eşleşen ürün bulunamadı.
+              </div>
+            ) : (
+              filteredProducts.map((prod) => {
+                const imgCount = prod.media.filter((m) => m.type === 'image').length;
+                const vidCount = prod.media.filter((m) => m.type === 'video').length;
+                const coverImg = prod.media.find((m) => m.type === 'image');
+                return (
+                  <div
+                    key={prod.id}
+                    className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-4 space-y-3 text-xs"
+                  >
+                    {/* Header: Cover Image + Title + Meta */}
+                    <div className="flex items-start gap-3">
+                      <div className="relative shrink-0">
+                        {coverImg ? (
+                          <img
+                            src={coverImg.url}
+                            alt={prod.name}
+                            className="w-16 h-20 object-cover rounded-xl border border-[var(--border-subtle)]"
+                          />
+                        ) : (
+                          <div className="w-16 h-20 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] flex items-center justify-center text-[10px] text-[var(--text-secondary)]">
+                            Görsel Yok
+                          </div>
+                        )}
+                        {imgCount > 1 && (
+                          <span className="absolute bottom-1 right-1 px-1.5 py-0.5 rounded-md bg-black/70 text-white text-[9px] font-semibold">
+                            +{imgCount - 1}
+                          </span>
+                        )}
+                      </div>
+
+                      <div className="min-w-0 flex-1 space-y-1">
+                        <Link
+                          href={`/urun/${prod.slug}`}
+                          className="font-semibold text-sm leading-snug hover:text-[var(--accent-primary)] block break-words"
+                        >
+                          {prod.name}
+                        </Link>
+                        <span className="block text-[11px] text-[var(--text-secondary)] break-words">
+                          {prod.categoryName} • SKU:{' '}
+                          <strong>{prod.variants[0]?.sku.split('-').slice(0, 2).join('-')}</strong>
+                        </span>
+                        <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
+                          <button
+                            type="button"
+                            onClick={() =>
+                              updateProduct({
+                                ...prod,
+                                status:
+                                  prod.status === 'draft' ? 'published' : 'draft',
+                              })
+                            }
+                            title="Tek tıkla Yayında / Taslak durumunu değiştir"
+                            className={`inline-flex items-center gap-1 text-[10px] px-2 py-0.5 rounded-full font-semibold border cursor-pointer transition-colors ${
+                              prod.status === 'draft'
+                                ? 'bg-amber-500/15 text-amber-500 border-amber-500/30 hover:bg-amber-500/25'
+                                : 'bg-emerald-500/15 text-emerald-500 border-emerald-500/30 hover:bg-emerald-500/25'
+                            }`}
+                          >
+                            {prod.status === 'draft' ? (
+                              <>
+                                <EyeOff className="w-3 h-3" />
+                                <span>Taslak (Gizli)</span>
+                              </>
+                            ) : (
+                              <>
+                                <Eye className="w-3 h-3" />
+                                <span>Yayında</span>
+                              </>
+                            )}
+                          </button>
+                          <span className="text-[10px] px-2 py-0.5 rounded bg-[var(--bg-surface)] border border-[var(--border-subtle)]">
+                            📷 {imgCount} Fotoğraf
+                          </span>
+                          {vidCount > 0 && (
+                            <span className="text-[10px] px-2 py-0.5 rounded bg-[var(--accent-primary)]/15 text-[var(--accent-primary)] font-semibold">
+                              🎬 {vidCount} Video Loop
+                            </span>
+                          )}
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Price, Shipping & Edit/Delete Actions */}
+                    <div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-[var(--border-subtle)]">
+                      <div>
+                        <div className="flex items-baseline gap-2">
+                          <span className="font-bold text-base">
+                            {prod.price.toLocaleString('tr-TR')} TL
+                          </span>
+                          {prod.compareAtPrice && (
+                            <span className="text-[11px] text-[var(--text-secondary)] line-through">
+                              {prod.compareAtPrice.toLocaleString('tr-TR')} TL
+                            </span>
+                          )}
+                        </div>
+                        <span
+                          className={`inline-block mt-1 text-[10px] px-2 py-0.5 rounded font-semibold ${
+                            prod.freeShipping || prod.shippingCost === 0
+                              ? 'bg-emerald-500/15 text-emerald-500'
+                              : 'bg-[var(--bg-surface)] text-[var(--text-secondary)] border border-[var(--border-subtle)]'
+                          }`}
+                        >
+                          {prod.freeShipping || prod.shippingCost === 0
+                            ? '🚚 Ücretsiz Kargo'
+                            : `🚚 Kargo: ${prod.shippingCost ?? 89} TL`}
+                        </span>
+                      </div>
+
+                      <div className="flex items-center gap-1.5 shrink-0">
+                        <button
+                          type="button"
+                          onClick={() => setEditingProduct(prod)}
+                          className="px-3 py-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] hover:border-[var(--accent-primary)] text-[var(--text-primary)] font-semibold flex items-center gap-1.5 cursor-pointer"
+                          title="Ürün Bilgilerini, Fiyatı ve Fotoğrafları Düzenle"
+                        >
+                          <Pencil className="w-3.5 h-3.5 text-[var(--accent-primary)]" />
+                          <span>Düzenle</span>
+                        </button>
+
+                        <button
+                          type="button"
+                          onClick={() => {
+                            if (
+                              confirm(
+                                `"${prod.name}" ürününü silmek istediğinize emin misiniz?`
+                              )
+                            ) {
+                              deleteProduct(prod.id);
+                            }
+                          }}
+                          className="p-2 rounded-xl border border-red-500/20 text-[var(--text-secondary)] hover:text-red-500 hover:bg-red-500/10 cursor-pointer"
+                          title="Ürünü Koleksiyondan Kaldır"
+                        >
+                          <Trash2 className="w-4 h-4" />
+                        </button>
+                      </div>
+                    </div>
+
+                    {/* Variants & Quick Stock */}
+                    <div className="pt-3 border-t border-[var(--border-subtle)] space-y-2">
+                      <span className="block text-[10px] font-semibold uppercase tracking-wider text-[var(--text-secondary)]">
+                        Beden &amp; Hızlı Stok Güncelle
+                      </span>
+                      <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                        {prod.variants.map((variant) => {
+                          const count = variant.stock || 0;
+                          return (
+                            <div
+                              key={`${variant.size}-${variant.sku}`}
+                              className="flex flex-col items-center gap-1 bg-[var(--bg-surface)] px-2.5 py-2 rounded-xl border border-[var(--border-subtle)]"
+                              title={`SKU: ${variant.sku}${variant.barcode ? ` | Barkod: ${variant.barcode}` : ''}`}
+                            >
+                              <span className="text-[10px] font-bold text-[var(--text-secondary)] truncate w-full text-center">
+                                {variant.size}
+                                {variant.color ? ` • ${variant.color}` : ''}
+                              </span>
+                              <div className="inline-flex items-center gap-1.5">
+                                <button
+                                  type="button"
+                                  onClick={() =>
+                                    updateVariantStock(
+                                      prod.id,
+                                      variant.size,
+                                      count - 1
+                                    )
+                                  }
+                                  className="w-7 h-7 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] flex items-center justify-center font-bold hover:text-[var(--accent-primary)] cursor-pointer"
+                                  aria-label={`${variant.size} stok azalt`}
+                                >
+                                  -
+                                </button>
+                                <span
+                                  className={`w-6 text-center font-bold ${
+                                    count === 0
+                                      ? 'text-red-500'
+                                      : count <= 3
+                                      ? 'text-amber-500'
+                                      : 'text-emerald-500'
+                                  }`}
+                                >
+                                  {count}
+                                </span>
+                                <button
+                                  type="button"
+                                  onClick={() =>
+                                    updateVariantStock(
+                                      prod.id,
+                                      variant.size,
+                                      count + 1
+                                    )
+                                  }
+                                  className="w-7 h-7 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] flex items-center justify-center font-bold hover:text-[var(--accent-primary)] cursor-pointer"
+                                  aria-label={`${variant.size} stok artır`}
+                                >
+                                  +
+                                </button>
+                              </div>
+                              {variant.barcode && (
+                                <span className="text-[9px] font-mono text-[var(--text-secondary)] truncate max-w-full">
+                                  {variant.barcode}
+                                </span>
+                              )}
+                            </div>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  </div>
+                );
+              })
+            )}
+          </div>
+
+          <div className="hidden lg:block overflow-x-auto rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)]">
+            <table className="w-full min-w-[960px] text-left border-collapse text-xs">
               <thead>
                 <tr className="border-b border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)]">
                   <th className="p-4">Ürün & Medya Galerisi</th>
@@ -638,7 +858,7 @@ export default function AdminDashboardPage() {
                       key={prod.id}
                       className="border-b border-[var(--border-subtle)] hover:bg-[var(--bg-surface)]/40"
                     >
-                      <td className="p-4">
+                      <td className="p-4 min-w-[280px]">
                         <div className="flex items-center gap-3.5">
                           <div className="flex -space-x-2 shrink-0">
                             {prod.media
@@ -653,7 +873,7 @@ export default function AdminDashboardPage() {
                                 />
                               ))}
                           </div>
-                          <div>
+                          <div className="min-w-0">
                             <Link
                               href={`/urun/${prod.slug}`}
                               className="font-semibold text-sm hover:text-[var(--accent-primary)] block"
@@ -707,7 +927,7 @@ export default function AdminDashboardPage() {
                         </div>
                       </td>
 
-                      <td className="p-4">
+                      <td className="p-4 whitespace-nowrap">
                         <span className="font-bold text-sm block">
                           {prod.price.toLocaleString('tr-TR')} TL
                         </span>
@@ -795,7 +1015,7 @@ export default function AdminDashboardPage() {
                         </div>
                       </td>
 
-                      <td className="p-4 text-right">
+                      <td className="p-4 text-right whitespace-nowrap">
                         <div className="inline-flex items-center gap-1.5">
                           <button
                             type="button"
@@ -838,7 +1058,7 @@ export default function AdminDashboardPage() {
       {activeTab === 'add-product' && (
         <form
           onSubmit={handleCreateProduct}
-          className="max-w-4xl p-6 sm:p-8 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] space-y-6 text-xs"
+          className="max-w-4xl p-4 sm:p-8 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] space-y-6 text-xs"
         >
           <div className="border-b border-[var(--border-subtle)] pb-4">
             <h2 className="font-serif-editorial text-2xl font-semibold">
@@ -1080,13 +1300,13 @@ export default function AdminDashboardPage() {
               )}
 
               {/* Optional manual URL add */}
-              <div className="flex flex-wrap gap-2 pt-2 border-t border-[var(--border-subtle)]">
+              <div className="flex flex-col sm:flex-row sm:flex-wrap gap-2 pt-2 border-t border-[var(--border-subtle)]">
                 <LuxurySelect
                   value={newMediaTypeInput}
                   onChange={(val) =>
                     setNewMediaTypeInput(val as 'image' | 'video')
                   }
-                  className="min-w-[160px]"
+                  className="w-full sm:w-auto sm:min-w-[160px]"
                   options={[
                     { value: 'image', label: 'Fotoğraf URL' },
                     { value: 'video', label: 'Video (MP4) URL' },
@@ -1097,7 +1317,7 @@ export default function AdminDashboardPage() {
                   value={newMediaUrlInput}
                   onChange={(e) => setNewMediaUrlInput(e.target.value)}
                   placeholder="/images/products/... veya https://..."
-                  className="flex-1 p-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)]"
+                  className="w-full sm:flex-1 p-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)]"
                 />
                 <button
                   type="button"
@@ -1114,7 +1334,7 @@ export default function AdminDashboardPage() {
                     ]);
                     setNewMediaUrlInput('');
                   }}
-                  className="px-4 py-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] font-semibold cursor-pointer"
+                  className="w-full sm:w-auto px-4 py-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] font-semibold cursor-pointer"
                 >
                   + Listeye Ekle
                 </button>
@@ -1134,7 +1354,7 @@ export default function AdminDashboardPage() {
                 <LuxurySelect
                   value={sizeTemplate}
                   onChange={handleSizeTemplateChange}
-                  className="min-w-[230px]"
+                  className="w-full sm:w-auto sm:min-w-[230px]"
                   options={Object.entries(SIZE_TEMPLATES).map(([k, v]) => ({
                     value: k,
                     label: v.label,
@@ -1336,7 +1556,7 @@ export default function AdminDashboardPage() {
             return (
               <div
                 key={order.id}
-                className="p-6 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] space-y-4"
+                className="p-4 sm:p-6 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] space-y-4"
               >
                 <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[var(--border-subtle)] pb-4">
                   <div className="flex flex-wrap items-center gap-3">
@@ -1358,7 +1578,7 @@ export default function AdminDashboardPage() {
                     )}
                   </div>
 
-                  <div className="flex items-center gap-3 text-xs">
+                  <div className="flex flex-wrap items-center gap-3 text-xs">
                     <span className="px-2.5 py-1 rounded bg-[var(--bg-surface)] font-semibold uppercase">
                       {order.paymentProvider} • {order.installmentCount} Taksit
                     </span>
@@ -1381,9 +1601,9 @@ export default function AdminDashboardPage() {
                         <img
                           src={item.imageUrl}
                           alt={item.name}
-                          className="w-11 h-14 object-cover rounded-lg"
+                          className="w-11 h-14 object-cover rounded-lg shrink-0"
                         />
-                        <div>
+                        <div className="min-w-0">
                           <p className="font-semibold">{item.name}</p>
                           <p className="text-[var(--text-secondary)]">
                             Beden: <strong>{item.size}</strong> • Adet:{' '}
@@ -1400,10 +1620,10 @@ export default function AdminDashboardPage() {
                       Teslimat & Gizli Kutu Bilgisi
                     </span>
                     <p className="font-semibold text-sm">{order.customer.fullName}</p>
-                    <p className="text-[var(--text-secondary)]">
+                    <p className="text-[var(--text-secondary)] break-words">
                       Tel: {order.customer.phone} • {order.customer.email}
                     </p>
-                    <p className="text-[var(--text-primary)]">
+                    <p className="text-[var(--text-primary)] break-words">
                       {order.customer.addressLine} ({order.customer.district} /{' '}
                       {order.customer.city})
                     </p>
@@ -1541,24 +1761,24 @@ export default function AdminDashboardPage() {
 
       {/* FULL PRODUCT EDIT MODAL (FOR ALL 17 IMPORTED + MANUAL LISTINGS) */}
       {editingProduct && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-xs p-4 overflow-y-auto">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-xs p-2 sm:p-4 overflow-y-auto">
           <form
             onSubmit={handleSaveEditProduct}
-            className="max-w-4xl w-full max-h-[92vh] overflow-y-auto rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-6 sm:p-8 space-y-6 text-xs shadow-2xl"
+            className="max-w-4xl w-full max-h-[92vh] overflow-y-auto rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-4 sm:p-8 space-y-6 text-xs shadow-2xl"
           >
-            <div className="flex items-center justify-between border-b border-[var(--border-subtle)] pb-4">
-              <div>
+            <div className="flex items-center justify-between gap-2 border-b border-[var(--border-subtle)] pb-4">
+              <div className="min-w-0">
                 <span className="text-[11px] font-semibold uppercase tracking-wider text-[var(--accent-primary)]">
                   ÜRÜN KAYDI DÜZENLEME (ID: {editingProduct.id})
                 </span>
-                <h2 className="font-serif-editorial text-2xl sm:text-3xl font-semibold">
+                <h2 className="font-serif-editorial text-2xl sm:text-3xl font-semibold break-words">
                   {editingProduct.name}
                 </h2>
               </div>
               <button
                 type="button"
                 onClick={() => setEditingProduct(null)}
-                className="p-2 rounded-full hover:bg-[var(--bg-surface)] cursor-pointer"
+                className="p-2 rounded-full hover:bg-[var(--bg-surface)] cursor-pointer shrink-0"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -1910,13 +2130,13 @@ export default function AdminDashboardPage() {
               </div>
 
               {/* Add by URL */}
-              <div className="flex flex-wrap gap-2 pt-2 border-t border-[var(--border-subtle)]">
+              <div className="flex flex-col sm:flex-row sm:flex-wrap gap-2 pt-2 border-t border-[var(--border-subtle)]">
                 <LuxurySelect
                   value={customMediaType}
                   onChange={(val) =>
                     setCustomMediaType(val as 'image' | 'video')
                   }
-                  className="min-w-[175px]"
+                  className="w-full sm:w-auto sm:min-w-[175px]"
                   options={[
                     { value: 'image', label: 'Fotoğraf Yolu/URL' },
                     { value: 'video', label: 'Video Yolu/URL' },
@@ -1927,7 +2147,7 @@ export default function AdminDashboardPage() {
                   value={customMediaUrl}
                   onChange={(e) => setCustomMediaUrl(e.target.value)}
                   placeholder="/images/products/... veya https://..."
-                  className="flex-1 p-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)]"
+                  className="w-full sm:flex-1 p-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)]"
                 />
                 <button
                   type="button"
@@ -1947,7 +2167,7 @@ export default function AdminDashboardPage() {
                     });
                     setCustomMediaUrl('');
                   }}
-                  className="px-4 py-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] font-semibold cursor-pointer"
+                  className="w-full sm:w-auto px-4 py-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] font-semibold cursor-pointer"
                 >
                   + Galeriye Ekle
                 </button>
@@ -2106,7 +2326,7 @@ export default function AdminDashboardPage() {
               </div>
             </div>
 
-            <div className="flex items-center justify-end gap-3 pt-4 border-t border-[var(--border-subtle)]">
+            <div className="flex flex-col-reverse sm:flex-row sm:items-center sm:justify-end gap-2.5 pt-4 border-t border-[var(--border-subtle)]">
               <button
                 type="button"
                 onClick={() => setEditingProduct(null)}

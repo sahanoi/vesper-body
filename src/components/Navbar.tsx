@@ -110,9 +110,9 @@ export function Navbar() {
         </div>
 
         {/* Main Navigation Row */}
-        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-2 sm:gap-4">
+        <div className="max-w-7xl mx-auto px-2.5 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-1.5 sm:gap-4">
           {/* Left: Mobile Menu Trigger + Brand Logo + Desktop Category Links */}
-          <div className="flex items-center gap-2 sm:gap-5 min-w-0">
+          <div className="flex items-center gap-1.5 sm:gap-5 min-w-0 overflow-hidden">
             <button
               type="button"
               onClick={() => setMobileMenuOpen(true)}
@@ -122,17 +122,17 @@ export function Navbar() {
               <Menu className="w-4 h-4 sm:w-5 sm:h-5" />
             </button>
 
-            <Link href="/" className="group flex items-center gap-2 sm:gap-3 min-w-0">
+            <Link href="/" className="group flex items-center gap-1.5 sm:gap-3 min-w-0">
               <img
                 src="/images/brand/vesper-body-logo.jpg"
                 alt="VESPER BODY Logo"
-                className="w-8 h-8 sm:w-10 sm:h-10 shrink-0 rounded-full object-cover border border-[var(--border-subtle)] shadow-sm"
+                className="w-7 h-7 sm:w-10 sm:h-10 shrink-0 rounded-full object-cover border border-[var(--border-subtle)] shadow-sm"
               />
               <div className="flex flex-col min-w-0">
-                <span className="font-serif-editorial text-base sm:text-2xl lg:text-3xl font-semibold tracking-wider uppercase whitespace-nowrap leading-tight">
+                <span className="font-serif-editorial text-sm sm:text-2xl lg:text-3xl font-semibold tracking-wide sm:tracking-wider uppercase truncate leading-tight">
                   VESPER BODY
                 </span>
-                <span className="text-[9px] sm:text-[10px] tracking-[0.14em] sm:tracking-[0.28em] uppercase text-[var(--text-secondary)] whitespace-nowrap">
+                <span className="text-[8px] sm:text-[10px] tracking-[0.1em] sm:tracking-[0.28em] uppercase text-[var(--text-secondary)] truncate">
                   Kadın İç Giyim
                 </span>
               </div>
@@ -163,7 +163,7 @@ export function Navbar() {
           </div>
 
           {/* Right: Moon/Sun Icon Button, Conditional Admin Button (ONLY if Admin logged in), Account, Cart */}
-          <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">
+          <div className="flex items-center gap-1 sm:gap-3 shrink-0">
             {/* Icon-Only Moon & Sun Theme Switch */}
             <button
               type="button"
@@ -191,7 +191,7 @@ export function Navbar() {
             {isAdmin && (
               <Link
                 href="/admin"
-                className="flex items-center gap-1.5 p-2 sm:px-3.5 sm:py-2 rounded-full text-xs font-semibold border border-[var(--accent-primary)]/40 bg-[var(--accent-primary)]/10 text-[var(--accent-primary)] hover:bg-[var(--accent-primary)] hover:text-white transition-all whitespace-nowrap"
+                className="w-8 h-8 sm:w-auto sm:h-auto flex items-center justify-center gap-1.5 sm:px-3.5 sm:py-2 rounded-full text-xs font-semibold border border-[var(--accent-primary)]/40 bg-[var(--accent-primary)]/10 text-[var(--accent-primary)] hover:bg-[var(--accent-primary)] hover:text-white transition-all whitespace-nowrap"
                 title="Yönetici & Ürün Paneli"
               >
                 <SlidersHorizontal className="w-3.5 h-3.5" />
@@ -202,7 +202,7 @@ export function Navbar() {
             {/* Member / Guest Account Link */}
             <Link
               href="/hesabim"
-              className="p-2 sm:p-2.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] hover:border-[var(--accent-primary)] transition-colors flex items-center gap-1.5 text-xs"
+              className="w-8 h-8 sm:w-auto sm:h-auto sm:p-2.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] hover:border-[var(--accent-primary)] transition-colors flex items-center justify-center gap-1.5 text-xs"
               title="Üye Girişi veya Siparişlerim"
             >
               <User className="w-4 h-4" />
@@ -217,7 +217,7 @@ export function Navbar() {
             <button
               type="button"
               onClick={() => setIsCartOpen(true)}
-              className="relative flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-full bg-[var(--accent-primary)] hover:bg-[var(--accent-hover)] text-white text-xs font-medium transition-colors cursor-pointer whitespace-nowrap"
+              className="relative flex items-center gap-1 sm:gap-2 px-2 sm:px-3.5 py-1.5 sm:py-2 rounded-full bg-[var(--accent-primary)] hover:bg-[var(--accent-hover)] text-white text-xs font-medium transition-colors cursor-pointer whitespace-nowrap"
               aria-label="Sepeti Aç"
             >
               <ShoppingBag className="w-4 h-4" />
